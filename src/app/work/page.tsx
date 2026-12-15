@@ -26,7 +26,7 @@ export default function WorkPage() {
       </PageHead>
 
       <ul className="divide-y divide-border">
-        {work.map((w) => (
+        {work.map((w, i) => (
           <li key={w.slug}>
             <Link
               href={`/work/${w.slug}`}
@@ -55,6 +55,7 @@ export default function WorkPage() {
                     alt={w.frontmatter.heroAlt}
                     title={w.frontmatter.title}
                     sizes="(min-width: 768px) 55vw, 100vw"
+                    priority={i === 0}
                     className="aspect-video"
                   />
                 </div>
