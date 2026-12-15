@@ -1,298 +1,215 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HeroTitle } from "@/components/HeroTitle";
-import { Reveal } from "@/components/Reveal";
+import { KineticName } from "@/components/KineticName";
+import { LocalClock } from "@/components/LocalClock";
+import { Marquee } from "@/components/Marquee";
+import { ProjectIndex } from "@/components/ProjectIndex";
 import { ResumeLink } from "@/components/ResumeLink";
-import { getWork, getFeedPosts, type FeedPost } from "@/lib/content";
+import { ScrollWords } from "@/components/ScrollWords";
+import { getWork, getFeedPosts } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 import { allProjects } from "@/lib/projects";
-import { site } from "@/lib/site";
 
-const TICKER = ["BUILD", "SHOOT", "DESIGN", "SHIP", "REPEAT"];
-
-const STATS = [
-  { value: String(allProjects.length), label: "public repositories" },
-  {
-    value: String(allProjects.filter((p) => p.live).length),
-    label: "apps deployed live",
-  },
-  { value: "4", label: "deep case studies" },
-  { value: "1st", label: "the poster, always" },
-];
-
-const PROCESS = [
-  { step: "Idea", note: "If it has no headline, it isn't ready." },
-  { step: "Design", note: "The launch poster comes before the code." },
-  { step: "Build", note: "Small ships, real data, no mock heroics." },
-  { step: "Capture", note: "Stay after the event. Shoot the real moment." },
-  { step: "Ship", note: "Push to main is the launch party." },
-];
-
-function PostCard({ post }: { post: FeedPost }) {
-  const inner = (
-    <>
-      <p className="font-mono text-xs uppercase tracking-widest text-muted">
-        {new Date(post.date).toLocaleDateString("en-IN", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })}{" "}
-        · {post.readingTimeMinutes} min read
-        {post.external ? ` · ${post.source}` : ""}
-      </p>
-      <h3 className="mt-3 font-display text-2xl font-bold group-hover:text-accent">
-        {post.title}
-      </h3>
-      <p className="mt-2 text-sm text-muted">{post.description}</p>
-    </>
-  );
-  const className =
-    "group block border-t-2 border-foreground pt-5 transition-colors hover:border-accent";
-
-  return post.external ? (
-    <a href={post.href} target="_blank" rel="noreferrer" className={className}>
-      {inner}
-    </a>
-  ) : (
-    <Link href={post.href} className={className}>
-      {inner}
-    </Link>
-  );
-}
-
-function Cropmarks() {
-  return (
-    <>
-      <span className="mark" />
-      <span className="mark" />
-      <span className="mark" />
-      <span className="mark" />
-    </>
-  );
-}
+const STATEMENT =
+  "A project doesn’t get a line of code until it has a headline, a promise and a poster. If the poster doesn’t make sense, the product won’t either.";
 
 export default function Home() {
-  const featured = getWork().filter((w) => w.frontmatter.featured).slice(0, 3);
-  const posts = getFeedPosts().slice(0, 2);
+  const work = getWork();
+  const featured = work.filter((w) => w.frontmatter.featured);
+  const index = (featured.length ? featured : work).map((w) => ({
+    slug: w.slug,
+    title: w.frontmatter.title,
+    outcome: w.frontmatter.outcome,
+    tags: w.frontmatter.tags ?? [],
+    year: w.frontmatter.date.slice(0, 4),
+    live: Boolean(w.frontmatter.live),
+    image: w.frontmatter.hero,
+    imageAlt: w.frontmatter.heroAlt,
+  }));
+  const posts = getFeedPosts().slice(0, 3);
   const liveProjects = allProjects.filter((p) => p.live).length;
 
+  const stats = [
+    { n: allProjects.length, label: "public projects" },
+    { n: liveProjects, label: "live on the web" },
+    { n: work.length, label: "full case studies" },
+  ];
+
   return (
-    <div>
-      {/* Above the fold — PRD §5.1 */}
-      <section className="mx-auto max-w-6xl px-5 pt-16 sm:pt-24">
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-accent">
-          Rishi Poddar — software engineer · Mumbai, India
-        </p>
-        <HeroTitle text="From concept to reality." highlight="reality" />
-        <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-md text-lg text-muted">{site.tagline}</p>
-          <div className="flex flex-wrap gap-3">
-            <ResumeLink className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-accent">
-              Download Resume (PDF)
-            </ResumeLink>
-            <Link
-              href="/contact"
-              className="rounded-full border border-foreground px-6 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-            >
-              Get in touch
-            </Link>
+    <>
+      {/* Hero — the name is the instrument. */}
+      <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden">
+        <div className="wrap meta flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
+          <span className="flex items-center gap-2.5 text-foreground">
+            <span className="relative flex size-2.5">
+              <span className="ping absolute inset-0 rounded-full" aria-hidden="true" />
+              <span className="relative size-2.5 rounded-full bg-accent" />
+            </span>
+            Open to work
+          </span>
+          <LocalClock />
+          <span>Portfolio &rsquo;26</span>
+        </div>
+
+        <div className="wrap grid w-full items-center gap-10 py-6 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <KineticName lines={["Rishi", "Poddar"]} />
+          </div>
+
+          {/* Two featured studies fill the right side: the poster wall, in screenshots. */}
+          <ul className="relative hidden lg:col-span-4 lg:flex lg:flex-col lg:gap-5" aria-label="Featured case studies">
+            {index.slice(0, 2).map((it, i) => (
+              <li key={it.slug} className={i === 0 ? "-rotate-2" : "ml-8 rotate-2"}>
+                <Link
+                  href={`/work/${it.slug}`}
+                  className="card-lift group block rounded-md border border-border bg-subtle p-2 transition-colors hover:border-accent"
+                >
+                  <span className="zoom-frame relative block aspect-16/10 overflow-hidden rounded-sm">
+                    {it.image && (
+                      <Image
+                        src={it.image}
+                        alt={it.imageAlt ?? ""}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 24vw, 0px"
+                        className="object-cover object-top"
+                      />
+                    )}
+                  </span>
+                  <span className="flex items-baseline justify-between gap-3 px-1 pb-1 pt-3">
+                    <span className="display text-2xl uppercase transition-colors group-hover:text-accent">
+                      {it.title}
+                    </span>
+                    <span className="meta shrink-0 text-muted">{it.year}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="wrap grid w-full items-end gap-8 pb-10 lg:grid-cols-12">
+          <p className="aside text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.02] lg:col-span-7">
+            designs the poster, then ships the product.
+          </p>
+          <div className="flex flex-col gap-6 lg:col-span-5 lg:items-end">
+            <p className="max-w-md font-serif text-lg text-muted lg:text-right">
+              Software engineer in Mumbai building AI products, from the first sketch to a live URL.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/work" className="btn btn-solid">
+                See the work
+              </Link>
+              <ResumeLink className="btn btn-line">Resume (PDF)</ResumeLink>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Ticker — the press keeps running */}
-      <div
-        className="ticker mt-16 bg-foreground py-3 text-background"
-        aria-hidden="true"
-      >
-        <div className="ticker-track">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex shrink-0 items-center">
-              {Array.from({ length: 4 }).flatMap((_, r) =>
-                TICKER.map((word) => (
-                  <span
-                    key={`${copy}-${r}-${word}`}
-                    className="mx-5 flex items-center gap-10 font-display text-xl font-bold uppercase tracking-wide"
-                  >
-                    {word}
-                    <span className="text-accent">→</span>
-                  </span>
-                ))
-              )}
-            </span>
-          ))}
-        </div>
-      </div>
+      <Marquee words={["AI products", "Full-stack", "Machine learning", "Posters", "Photography", "Shipped"]} />
 
-      {/* Stats strip */}
-      <section aria-label="Quick numbers" className="mx-auto max-w-6xl px-5 py-14">
-        <dl className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {STATS.map((s) => (
-            <div key={s.label} className="border-t-2 border-accent pt-3">
-              <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                {s.label}
-              </dt>
-              <dd className="mt-1 font-display text-5xl font-bold tracking-tight">
-                {s.value}
-              </dd>
+      {/* Statement — the one scroll-linked moment. */}
+      <section aria-labelledby="idea-heading" className="wrap py-28 sm:py-40">
+        <h2 id="idea-heading" className="meta text-accent">
+          The idea
+        </h2>
+        <ScrollWords
+          text={STATEMENT}
+          className="display mt-8 max-w-5xl text-[clamp(2.25rem,5.6vw,5.5rem)] leading-[1] normal-case tracking-[-0.025em]"
+        />
+        <dl className="mt-20 grid gap-10 border-t border-border pt-10 sm:grid-cols-3">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dd className="display text-[clamp(4rem,9vw,8rem)] leading-[0.85] text-accent">{s.n}</dd>
+              <dt className="meta mt-3 text-muted">{s.label}</dt>
             </div>
           ))}
         </dl>
       </section>
 
-      {/* Featured work */}
-      <section aria-labelledby="featured-heading" className="mx-auto max-w-6xl px-5 py-10">
-        <div className="mb-10 flex items-baseline justify-between">
-          <h2
-            id="featured-heading"
-            className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl"
-          >
-            Selected work
+      {/* Selected work — the index. */}
+      <section aria-labelledby="work-heading" className="wrap pb-28 sm:pb-40">
+        <div className="mb-10 flex items-end justify-between gap-6">
+          <h2 id="work-heading" className="display text-[clamp(3rem,9vw,8rem)] uppercase">
+            Selected <span className="aside normal-case">work</span>
           </h2>
-          <Link
-            href="/work"
-            className="font-mono text-sm text-accent underline underline-offset-4"
-          >
-            All work →
+          <Link href="/work" className="meta inline-flex min-h-11 shrink-0 items-center hover:text-accent">
+            All case studies →
           </Link>
         </div>
-        <div className="grid gap-8 sm:grid-cols-3">
-          {featured.map((w, i) => (
-            <Reveal key={w.slug} delay={i * 0.08}>
-              <Link
-                href={`/work/${w.slug}`}
-                className="cropmarks group block bg-background p-1 transition-colors"
-              >
-                <Cropmarks />
-                <div className="border border-border transition-colors group-hover:border-accent">
-                  {w.frontmatter.hero ? (
-                    <Image
-                      src={w.frontmatter.hero}
-                      alt={w.frontmatter.heroAlt ?? ""}
-                      width={1200}
-                      height={900}
-                      sizes="(min-width: 640px) 30vw, 90vw"
-                      className="aspect-4/3 w-full object-cover object-top"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="flex aspect-4/3 items-center justify-center bg-subtle"
-                    >
-                      <span className="font-display text-6xl font-bold text-accent">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                  )}
-                  <div className="border-t border-border p-5">
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
-                      {w.frontmatter.tags?.slice(0, 2).join(" · ")}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold group-hover:text-accent">
-                      {w.frontmatter.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-muted">{w.frontmatter.outcome}</p>
-                  </div>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-8 font-mono text-sm text-muted">
-          Everything else I&apos;ve built lives in{" "}
-          <Link href="/projects" className="text-accent underline underline-offset-4">
+        <ProjectIndex items={index} />
+        <p className="mt-12 font-serif text-lg text-muted">
+          Everything else lives in{" "}
+          <Link href="/projects" className="link">
             Projects
-          </Link>{" "}
-          — {allProjects.length} public repos, {liveProjects} of them live.
+          </Link>
+          : {allProjects.length} public repos, {liveProjects} of them live.
         </p>
       </section>
 
-      {/* Process — expanded, PRD §5.1 */}
-      <section aria-labelledby="process-heading" className="mx-auto max-w-6xl px-5 py-16">
-        <h2
-          id="process-heading"
-          className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl"
-        >
-          How the work happens
-        </h2>
-        <ol className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-5">
-          {PROCESS.map((p, i) => (
-            <li
-              key={p.step}
-              className="border-t-4 border-accent bg-background p-5"
-            >
-              <Reveal delay={i * 0.06}>
-                <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-2 font-display text-xl font-bold">{p.step}</p>
-                <p className="mt-2 text-sm text-muted">{p.note}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Currently */}
-      <section aria-label="Currently" className="mx-auto max-w-6xl px-5 py-6">
-        <div className="flex flex-col gap-2 border-l-2 border-accent pl-5 font-mono text-sm text-muted">
-          <p>
-            <span className="text-foreground">now →</span> deep in DentSeg: U-Net
-            ablations + the OralVisionX research workstation
-          </p>
-          <p>
-            <span className="text-foreground">last shipped →</span> SentimentAI,
-            a fine-tuned FinBERT reading Indian market news
-          </p>
+      {/* Now + writing */}
+      <section className="wrap grid gap-16 border-t border-border py-20 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="meta text-accent">Right now</h2>
+          <dl className="mt-6 flex flex-col gap-8">
+            <div>
+              <dt className="meta text-muted">Working on</dt>
+              <dd className="mt-2 font-serif text-xl">
+                DentSeg: U-Net ablations and the OralVisionX research workstation.
+              </dd>
+            </div>
+            <div>
+              <dt className="meta text-muted">Last shipped</dt>
+              <dd className="mt-2 font-serif text-xl">
+                SentimentAI, a fine-tuned FinBERT reading Indian market news.
+              </dd>
+            </div>
+          </dl>
         </div>
-      </section>
 
-      {/* Latest posts — PRD §5.1 */}
-      <section aria-labelledby="latest-posts" className="mx-auto max-w-6xl px-5 py-16">
-        <div className="mb-10 flex items-baseline justify-between">
-          <h2
-            id="latest-posts"
-            className="font-display text-4xl font-bold uppercase tracking-tight sm:text-5xl"
-          >
-            Latest writing
-          </h2>
-          <Link
-            href="/blog"
-            className="font-mono text-sm text-accent underline underline-offset-4"
-          >
-            All posts →
-          </Link>
-        </div>
-        <div className="grid gap-8 sm:grid-cols-2">
-          {posts.map((p, i) => (
-            <Reveal key={p.key} delay={i * 0.08}>
-              <PostCard post={p} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Big CTA — ink block */}
-      <section aria-labelledby="cta-heading" className="bg-foreground text-background">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <Reveal>
-            <Link href="/contact" className="group block">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-background/60">
-                Hiring · freelance · collaboration
-              </p>
-              <h2
-                id="cta-heading"
-                className="mt-4 font-display text-[11vw] font-bold uppercase leading-none tracking-tight sm:text-8xl"
-              >
-                Got an idea?{" "}
-                <span
-                  aria-hidden="true"
-                  className="inline-block text-accent transition-transform group-hover:translate-x-3"
-                >
-                  →
-                </span>
-              </h2>
+        <div className="lg:col-span-8">
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)] uppercase">
+              Latest <span className="aside normal-case">writing</span>
+            </h2>
+            <Link href="/blog" className="meta inline-flex min-h-11 shrink-0 items-center hover:text-accent">
+              All posts →
             </Link>
-          </Reveal>
+          </div>
+          <ul className="mt-6 divide-y divide-border border-t border-border">
+            {posts.map((p) => {
+              const inner = (
+                <>
+                  <p className="meta text-muted sm:pt-2">
+                    {formatDate(p.date)}
+                    {p.external ? <span className="block">on {p.source}</span> : null}
+                  </p>
+                  <div>
+                    <h3 className="display text-2xl transition-colors group-hover:text-accent sm:text-3xl">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 font-serif text-lg text-muted">{p.description}</p>
+                  </div>
+                </>
+              );
+              const cls = "group grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-6";
+              return (
+                <li key={p.key}>
+                  {p.external ? (
+                    <a href={p.href} target="_blank" rel="noreferrer" className={cls}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link href={p.href} className={cls}>
+                      {inner}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
-    </div>
+    </>
   );
 }

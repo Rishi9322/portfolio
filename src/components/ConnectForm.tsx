@@ -79,7 +79,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
     return (
       <p
         role="status"
-        className="rounded-lg border border-border bg-subtle px-5 py-4 text-sm"
+        className="rounded-md border border-accent bg-subtle px-5 py-5 font-serif text-xl"
       >
         Got it — I reply within 48 hours.
       </p>
@@ -89,7 +89,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
   return (
     <form action={formAction} className="flex flex-col gap-4">
       {compact && (
-        <p className="font-display text-xl font-semibold">
+        <p className="display text-3xl uppercase">
           Found this interesting? Let&rsquo;s talk.
         </p>
       )}
@@ -102,7 +102,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
 
       <div className={compact ? "flex flex-col gap-4 sm:flex-row" : "flex flex-col gap-4"}>
         <div className="flex flex-1 flex-col gap-1.5">
-          <label htmlFor="name" className="text-sm font-medium">
+          <label htmlFor="name" className="meta text-muted">
             Name
           </label>
           <input
@@ -110,11 +110,11 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
             name="name"
             required
             autoComplete="name"
-            className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+            className="field"
           />
         </div>
         <div className="flex flex-1 flex-col gap-1.5">
-          <label htmlFor="email" className="text-sm font-medium">
+          <label htmlFor="email" className="meta text-muted">
             Email
           </label>
           <input
@@ -123,13 +123,13 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
             type="email"
             required
             autoComplete="email"
-            className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+            className="field"
           />
         </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="reason" className="text-sm font-medium">
+        <label htmlFor="reason" className="meta text-muted">
           What brings you here?
         </label>
         <select
@@ -137,7 +137,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
           name="reason"
           required
           defaultValue={REASONS[0]}
-          className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+          className="field"
         >
           {REASONS.map((r) => (
             <option key={r} value={r}>
@@ -148,7 +148,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="message" className="text-sm font-medium">
+        <label htmlFor="message" className="meta text-muted">
           Message
         </label>
         <textarea
@@ -157,7 +157,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
           required
           maxLength={1000}
           rows={compact ? 3 : 5}
-          className="rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm"
+          className="field"
         />
       </div>
 
@@ -175,7 +175,7 @@ export function ConnectForm({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         disabled={pending}
-        className="self-start rounded-full bg-foreground px-6 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent disabled:opacity-60"
+        className="btn btn-solid self-start disabled:opacity-60"
       >
         {pending ? "Sending…" : "Send message"}
       </button>

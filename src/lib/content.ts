@@ -12,6 +12,7 @@ export type WorkFrontmatter = {
   date: string;
   hero?: string; // path under /public
   heroAlt?: string;
+  poster?: string; // real launch-poster image under /public; falls back to a typographic one
   tags?: string[];
   featured?: boolean;
   repo?: string; // GitHub URL

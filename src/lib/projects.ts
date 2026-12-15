@@ -33,6 +33,14 @@ export const projectGroups: ProjectGroup[] = [
     note: "Models trained, evaluated, and put behind a real interface.",
     projects: [
       {
+        name: "VedaAI Assessment",
+        repo: "https://github.com/Rishi9322/veda-ai",
+        blurb:
+          "A teacher uploads a printed question paper and a handwritten answer sheet; Gemini extracts and maps each answer to its question, then highlights the exact region of the sheet that answers it.",
+        stack: ["Next.js", "Gemini", "TypeScript"],
+        year: "2026",
+      },
+      {
         name: "DentSeg / OralVisionX",
         image: "/projects/dentseg.webp",
         imageAlt:
@@ -93,20 +101,8 @@ export const projectGroups: ProjectGroup[] = [
         live: "https://fin-ratio.vercel.app",
         caseStudy: "finratio",
         blurb:
-          "Financial ratio and credit analysis platform — email-OTP auth, gated DSCR and debt-equity calculators, AI insights, and PDF reports.",
+          "Financial ratio and credit analysis platform — email-OTP auth, gated DSCR and debt-equity calculators, AI insights, and PDF reports. Later rebuilt as a SaaS with JWT sessions, CSRF protection, and role-based feature gating.",
         stack: ["Next.js", "TypeScript", "Prisma"],
-        year: "2026",
-      },
-      {
-        name: "FinRatio SaaS",
-        image: "/projects/finration-fig.webp",
-        imageAlt:
-          "The FinRatio SaaS platform landing page.",
-        repo: "https://github.com/Rishi9322/FinrationFig",
-        live: "https://finration-fig.vercel.app",
-        blurb:
-          "The SaaS rebuild of FinRatio: credentials auth with JWT session cookies, CSRF protection, role-based access, and admin-managed feature gating.",
-        stack: ["Next.js", "JWT", "RBAC"],
         year: "2026",
       },
       {
@@ -137,8 +133,9 @@ export const projectGroups: ProjectGroup[] = [
       {
         name: "Stu-Survey",
         repo: "https://github.com/Rishi9322/Stu-Survey",
+        live: "https://stusurvey.freehosting.dev",
         blurb:
-          "Student satisfaction survey system with AI-assisted response analysis, built on PHP and MySQL for a college rollout.",
+          "Student satisfaction survey system with AI-assisted response analysis, built on PHP and MySQL for a college rollout. A group project.",
         stack: ["PHP", "MySQL", "AI"],
         year: "2026",
       },
@@ -174,6 +171,14 @@ export const projectGroups: ProjectGroup[] = [
     title: "Web & experiments",
     note: "Smaller front-end builds — the places I try an idea before it grows up.",
     projects: [
+      {
+        name: "Wallet App",
+        repo: "https://github.com/Rishi9322/wallet-app",
+        blurb:
+          "Mobile wallet test task: card balance, daily points, and a transaction list with detail view, all driven by a local JSON file.",
+        stack: ["React", "TypeScript", "Vite"],
+        year: "2026",
+      },
       {
         name: "Promtify",
         image: "/projects/promtify.webp",

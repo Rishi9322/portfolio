@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
 import { projectGroups, allProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -13,120 +12,108 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const liveCount = allProjects.filter((p) => p.live).length;
+  let n = 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <h1 className="font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl">
-        Projects
-      </h1>
-      <p className="mt-4 max-w-xl text-muted">
-        Everything I have built in public — {allProjects.length} projects,{" "}
-        {liveCount} of them deployed and running. The ones with a case study get
-        the full story over in{" "}
-        <Link href="/work" className="text-accent underline underline-offset-4">
-          Work
-        </Link>
-        .
-      </p>
-      <p className="mt-6">
-        <a
-          href={site.social.github}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block rounded-full border border-foreground px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-        >
-          Browse the GitHub profile →
-        </a>
-      </p>
+    <div className="wrap pb-24 pt-14">
+      <header className="border-b border-border pb-10">
+        <p className="meta text-accent">
+          {allProjects.length} projects · {liveCount} live
+        </p>
+        <h1 className="display mt-4 text-[clamp(4rem,15vw,15rem)] uppercase leading-[0.82]">
+          The <span className="aside normal-case text-accent">archive</span>
+        </h1>
+        <p className="mt-8 max-w-2xl font-serif text-xl text-muted sm:text-2xl">
+          Everything I have built in public. The ones with a case study get the full story in{" "}
+          <Link href="/work" className="link">
+            Work
+          </Link>
+          , and the rest are on{" "}
+          <a href={site.social.github} target="_blank" rel="noreferrer" className="link">
+            GitHub
+          </a>
+          .
+        </p>
+      </header>
 
       {projectGroups.map((group) => (
-        <section key={group.id} aria-labelledby={`${group.id}-heading`} className="mt-16">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-border pb-3">
-            <h2
-              id={`${group.id}-heading`}
-              className="font-display text-3xl font-bold uppercase tracking-tight"
-            >
+        <section key={group.id} aria-labelledby={`${group.id}-heading`} className="pt-20">
+          <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-end">
+            <h2 id={`${group.id}-heading`} className="display text-[clamp(2.75rem,7vw,6.5rem)] uppercase">
               {group.title}
             </h2>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted">
-              {group.note}
-            </p>
+            <p className="max-w-sm font-serif text-lg text-muted md:text-right">{group.note}</p>
           </div>
 
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-            {group.projects.map((p, i) => (
-              <li key={p.name}>
-                <Reveal delay={i * 0.05}>
-                  <article
-                    className="group flex h-full flex-col border border-t-4 border-border border-t-accent bg-background p-6 transition-colors hover:border-accent"
-                  >
+          <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {group.projects.map((p) => {
+              n += 1;
+              return (
+                <li key={p.name}>
+                  <article className="card-lift group flex h-full flex-col">
                     {p.image ? (
-                      <Image
-                        src={p.image}
-                        alt={p.imageAlt ?? `Screenshot of ${p.name}`}
-                        width={1200}
-                        height={800}
-                        sizes="(min-width: 640px) 45vw, 90vw"
-                        className="mb-5 aspect-3/2 w-full border border-border object-cover object-top"
-                      />
+                      <div className="zoom-frame relative aspect-16/10 overflow-hidden rounded-md border border-border bg-subtle transition-colors group-hover:border-accent">
+                        <Image
+                          src={p.image}
+                          alt={p.imageAlt ?? `Screenshot of ${p.name}`}
+                          fill
+                          sizes="(min-width: 1024px) 352px, (min-width: 640px) 45vw, 100vw"
+                          className="object-cover object-top"
+                        />
+                      </div>
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="mb-5 flex aspect-3/2 w-full flex-col justify-between border border-border bg-subtle p-5 text-accent"
+                        className="zoom-frame relative aspect-16/10 overflow-hidden rounded-md border border-border bg-subtle transition-colors group-hover:border-accent"
                       >
-                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">
-                          {p.panelNote ?? "Source only — runs locally"}
-                        </span>
-                        <span className="font-display text-3xl font-bold uppercase leading-none">
-                          {p.name}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.25em] opacity-70">
-                          {p.stack.join(" / ")}
+                        <span
+                          className="display absolute -bottom-4 left-4 text-accent"
+                          style={{ fontSize: "9rem", lineHeight: 0.8 }}
+                        >
+                          {p.name[0]}
                         </span>
                       </div>
                     )}
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-2xl font-bold">{p.name}</h3>
-                      <span className="font-mono text-xs text-muted">{p.year}</span>
+
+                    <div className="mt-5 flex items-baseline justify-between gap-4">
+                      <span className="meta text-accent">{String(n).padStart(2, "0")}</span>
+                      <span className="meta text-muted">{p.year}</span>
                     </div>
-                    <p className="mt-3 flex-1 text-sm text-muted">{p.blurb}</p>
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-widest text-muted">
-                      {p.stack.join(" · ")}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+                    <h3 className="display mt-2 text-4xl uppercase transition-colors group-hover:text-accent">
+                      {p.name}
+                    </h3>
+                    <p className="mt-3 font-serif text-lg text-muted">{p.blurb}</p>
+                    {!p.image && p.panelNote && (
+                      <p className="mt-2 text-sm font-semibold text-accent">{p.panelNote}</p>
+                    )}
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {p.stack.map((t) => (
+                        <li key={t} className="meta rounded-full border border-border px-2.5 py-1 normal-case tracking-normal">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex flex-wrap gap-x-6 pt-3 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
                       {p.caseStudy && (
-                        <Link
-                          href={`/work/${p.caseStudy}`}
-                          className="text-accent underline underline-offset-4"
-                        >
-                          Case study →
+                        <Link href={`/work/${p.caseStudy}`} className="link">
+                          Case study
                         </Link>
                       )}
                       {p.live && (
-                        <a
-                          href={p.live}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline underline-offset-4 hover:text-accent"
-                        >
-                          {p.liveLabel ?? "Live site"} ↗
+                        <a href={p.live} target="_blank" rel="noreferrer" className="link">
+                          {p.liveLabel ?? "Live site"}
                         </a>
                       )}
                       {p.repo && (
-                        <a
-                          href={p.repo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline underline-offset-4 hover:text-accent"
-                        >
-                          Source ↗
+                        <a href={p.repo} target="_blank" rel="noreferrer" className="link">
+                          Source
                         </a>
                       )}
                     </div>
                   </article>
-                </Reveal>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}

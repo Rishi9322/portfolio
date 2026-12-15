@@ -101,17 +101,14 @@ export function CookieConsent() {
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-consent-heading"
-          className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-accent bg-background/95 backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-foreground bg-background"
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="wrap flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p
-                id="cookie-consent-heading"
-                className="font-display text-base font-bold uppercase tracking-tight"
-              >
+              <p id="cookie-consent-heading" className="display text-2xl">
                 Analytics cookies
               </p>
-              <p className="mt-1 max-w-xl text-sm text-muted">
+              <p className="mt-1 max-w-xl font-serif text-base text-muted">
                 I use Google Analytics and Microsoft Clarity to see which work
                 people actually read. No cookies are stored until you say yes,
                 and I never sell or share the data.
@@ -121,14 +118,14 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => choose("denied")}
-                className="rounded-full border border-foreground px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+                className="btn btn-line"
               >
                 Decline
               </button>
               <button
                 type="button"
                 onClick={() => choose("granted")}
-                className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent"
+                className="btn btn-solid"
               >
                 Accept
               </button>

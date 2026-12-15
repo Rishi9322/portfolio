@@ -15,6 +15,7 @@
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.42.2",
     "gray-matter": "^4.0.3",
+    "motion": "^15.0.2",
     "next": "16.2.12",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

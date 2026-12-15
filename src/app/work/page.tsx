@@ -1,74 +1,69 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/Reveal";
+import { Cover } from "@/components/Cover";
+import { PageHead } from "@/components/PageHead";
+import { Poster } from "@/components/Poster";
 import { getWork } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Deep case studies of products Rishi has taken from concept to reality — problem, process, build, and outcome.",
+    "Deep case studies of products Rishi has taken from concept to reality — the launch poster first, then problem, process, build, and outcome.",
 };
 
 export default function WorkPage() {
   const work = getWork();
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <h1 className="font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl">Work</h1>
-      <p className="mt-4 max-w-xl text-muted">
-        A few projects, told properly — from the first sketch to what shipped
-        and what it taught me. For the full repository list, see{" "}
-        <Link href="/projects" className="text-accent underline underline-offset-4">
+    <div className="wrap pb-24 pt-14">
+      <PageHead title="Work">
+        Each project starts as a poster, then gets told properly — what it set
+        out to do, what shipped, and what it taught me. For the full repository
+        list, see{" "}
+        <Link href="/projects" className="link">
           Projects
         </Link>
         .
-      </p>
-      <div className="mt-12 flex flex-col gap-8">
-        {work.map((w, i) => (
-          <Reveal key={w.slug} delay={i * 0.06}>
+      </PageHead>
+
+      <ul className="divide-y divide-border">
+        {work.map((w) => (
+          <li key={w.slug}>
             <Link
               href={`/work/${w.slug}`}
-              className="group grid overflow-hidden rounded-2xl border border-border transition-colors hover:border-accent sm:grid-cols-[2fr_3fr]"
+              className="card-lift group grid gap-8 py-12 md:grid-cols-12"
             >
-              {w.frontmatter.hero ? (
-                <div className="relative aspect-video sm:aspect-auto">
-                  <Image
-                    src={w.frontmatter.hero}
-                    alt={w.frontmatter.heroAlt ?? ""}
-                    fill
-                    sizes="(min-width: 640px) 40vw, 100vw"
-                    className="object-cover object-top"
-                  />
-                  <span className="absolute left-4 top-3 font-mono text-xs text-background mix-blend-difference">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="flex aspect-video items-center justify-center bg-subtle font-display text-6xl font-bold text-accent sm:aspect-auto"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-              )}
-              <div className="flex flex-col justify-center p-7 sm:p-10">
-                {w.frontmatter.tags && (
-                  <p className="text-xs uppercase tracking-widest text-muted">
-                    {w.frontmatter.tags.join(" · ")}
-                  </p>
-                )}
-                <h2 className="mt-2 font-display text-2xl font-bold group-hover:text-accent sm:text-3xl">
+              <div className="zoom-frame max-w-52 overflow-hidden rounded-sm md:col-span-3 md:max-w-none">
+                <Poster
+                  title={w.frontmatter.title}
+                  tags={w.frontmatter.tags}
+                  year={w.frontmatter.date.slice(0, 4)}
+                  status={w.frontmatter.live ? "Live" : "Open source"}
+                  src={w.frontmatter.poster}
+                  sizes="(min-width: 768px) 22vw, 50vw"
+                />
+              </div>
+              <div className="md:col-span-9">
+                <h2 className="display text-4xl group-hover:text-accent sm:text-5xl">
                   {w.frontmatter.title}
                 </h2>
-                <p className="mt-3 text-muted">{w.frontmatter.outcome}</p>
-                <p className="mt-4 text-sm font-medium text-accent">
-                  Read the case study →
+                <p className="mt-3 max-w-2xl font-serif text-xl text-muted">
+                  {w.frontmatter.outcome}
                 </p>
+                <div className="zoom-frame mt-6 max-w-2xl overflow-hidden rounded-md">
+                  <Cover
+                    src={w.frontmatter.hero}
+                    alt={w.frontmatter.heroAlt}
+                    title={w.frontmatter.title}
+                    sizes="(min-width: 768px) 55vw, 100vw"
+                    className="aspect-video"
+                  />
+                </div>
+                <span className="link mt-3 inline-flex min-h-11 items-center">Read the case study</span>
               </div>
             </Link>
-          </Reveal>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

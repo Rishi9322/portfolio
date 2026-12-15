@@ -8,7 +8,7 @@ export function CookieSettingsLink() {
     <button
       type="button"
       onClick={openCookieSettings}
-      className="underline underline-offset-4 hover:text-accent"
+      className="underline underline-offset-4 hover:no-underline"
     >
       Cookie settings
     </button>

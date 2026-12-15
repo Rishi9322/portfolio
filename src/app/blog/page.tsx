@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getFeedPosts } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -11,78 +12,59 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const posts = getFeedPosts();
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16">
-      <h1 className="font-display text-5xl font-bold uppercase tracking-tight sm:text-6xl">Blog</h1>
-      <p className="mt-4 text-muted">
-        Build-in-public engineering, design decisions, and the creative process
-        behind the work. Posts marked Medium live on{" "}
-        <a
-          href="https://medium.com/@rishipoddarr"
-          target="_blank"
-          rel="noreferrer"
-          className="text-accent underline underline-offset-4"
-        >
-          my Medium
-        </a>{" "}
-        and open there.
-      </p>
-      <ul className="mt-12 flex flex-col divide-y divide-border">
-        {posts.map((p) => (
-          <li key={p.key} className="py-8 first:pt-0">
-            <article>
-              <p className="flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-widest text-muted">
-                <time dateTime={p.date}>
-                  {new Date(p.date).toLocaleDateString("en-IN", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
-                </time>
-                <span>· {p.readingTimeMinutes} min read</span>
-                {p.external && (
-                  <span className="border border-accent px-1.5 py-0.5 text-[10px] text-accent">
-                    {p.source}
-                  </span>
-                )}
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-bold">
-                {p.external ? (
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="transition-colors hover:text-accent"
-                  >
-                    {p.title}
-                  </a>
-                ) : (
-                  <Link href={p.href} className="transition-colors hover:text-accent">
-                    {p.title}
-                  </Link>
-                )}
-              </h2>
-              <p className="mt-2 text-muted">{p.description}</p>
+    <div className="wrap pb-24 pt-14">
+      <header className="border-b border-border pb-10">
+        <p className="meta text-accent">Blog · {posts.length} posts</p>
+        <h1 className="display mt-4 text-[clamp(4rem,15vw,15rem)] uppercase leading-[0.82]">
+          Field <span className="aside normal-case text-accent">notes</span>
+        </h1>
+        <p className="mt-8 max-w-2xl font-serif text-xl text-muted sm:text-2xl">
+          Build-in-public engineering, design decisions, and the creative process behind the work.
+          Posts marked Medium live on{" "}
+          <a href="https://medium.com/@rishipoddarr" target="_blank" rel="noreferrer" className="link">
+            my Medium
+          </a>{" "}
+          and open there.
+        </p>
+      </header>
+
+      <ol>
+        {posts.map((p, i) => {
+          const inner = (
+            <>
+              <span className="display text-[clamp(3rem,7vw,6rem)] leading-none text-foreground/15 transition-colors group-hover:text-accent">
+                {String(posts.length - i).padStart(2, "0")}
+              </span>
+              <span className="block">
+                <span className="meta flex flex-wrap gap-x-4 text-muted">
+                  <time dateTime={p.date}>{formatDate(p.date, "long")}</time>
+                  <span>{p.readingTimeMinutes} min read</span>
+                  {p.external && <span className="text-accent">on {p.source} ↗</span>}
+                </span>
+                <span className="display mt-3 block text-[clamp(2rem,4.6vw,4.25rem)] leading-[0.98] transition-colors group-hover:text-accent">
+                  {p.title}
+                </span>
+                <span className="mt-4 block max-w-2xl font-serif text-lg text-muted">{p.description}</span>
+              </span>
+            </>
+          );
+          const cls =
+            "group grid grid-cols-[auto_1fr] items-start gap-x-6 py-10 transition-[padding] duration-300 hover:pl-3 sm:gap-x-10";
+          return (
+            <li key={p.key} className="border-b border-border">
               {p.external ? (
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-block text-sm font-medium text-accent"
-                >
-                  Read on {p.source} ↗
+                <a href={p.href} target="_blank" rel="noreferrer" className={cls}>
+                  {inner}
                 </a>
               ) : (
-                <Link
-                  href={p.href}
-                  className="mt-3 inline-block text-sm font-medium text-accent"
-                >
-                  Read post →
+                <Link href={p.href} className={cls}>
+                  {inner}
                 </Link>
               )}
-            </article>
-          </li>
-        ))}
-      </ul>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getWork, getWorkBySlug } from "@/lib/content";
 import { ConnectForm } from "@/components/ConnectForm";
+import { Poster } from "@/components/Poster";
 import { CaseStudyEnd } from "@/components/CaseStudyEnd";
+import { ChapterRail, type Chapter } from "@/components/ChapterRail";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { site } from "@/lib/site";
+
+const slugify = (t: string) =>
+  t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export function generateStaticParams() {
   return getWork().map((w) => ({ slug: w.slug }));
@@ -40,6 +48,20 @@ export default async function CaseStudyPage({
   const entry = getWorkBySlug(slug);
   if (!entry) notFound();
 
+  const chapters: Chapter[] = [...entry.content.matchAll(/^## (.+)$/gm)].map((m) => ({
+    id: slugify(m[1]),
+    label: m[1].trim(),
+  }));
+  const all = getWork();
+  const next = all[(all.findIndex((w) => w.slug === slug) + 1) % all.length];
+  const fm = entry.frontmatter;
+  const facts = [
+    ["Year", fm.date.slice(0, 4)],
+    ["Status", fm.live ? "Live" : "Open source"],
+    ["Stack", (fm.tags ?? []).join(" · ")],
+    ["Read", `${entry.readingTimeMinutes} min`],
+  ].filter(([, v]) => v);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -51,68 +73,108 @@ export default async function CaseStudyPage({
   };
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-16">
-      <header className="max-w-3xl">
-        {entry.frontmatter.tags && (
-          <p className="text-xs uppercase tracking-widest text-accent">
-            {entry.frontmatter.tags.join(" · ")}
-          </p>
-        )}
-        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-6xl">
-          {entry.frontmatter.title}
+    <article className="pb-24">
+      <ReadingProgress />
+
+      <header className="wrap pt-10 sm:pt-14">
+        <Link href="/work" className="meta inline-flex min-h-11 items-center text-muted hover:text-accent">
+          ← All work
+        </Link>
+        <h1 className="display mt-4 text-[clamp(3.5rem,13vw,13rem)] uppercase leading-[0.84]">
+          {fm.title}
         </h1>
-        <p className="mt-5 text-lg text-muted">{entry.frontmatter.outcome}</p>
-        <p className="mt-3 text-sm text-muted">
-          {entry.readingTimeMinutes} min read
-        </p>
-        {(entry.frontmatter.repo || entry.frontmatter.live) && (
-          <div className="mt-5 flex flex-wrap gap-3">
-            {entry.frontmatter.live && (
-              <a
-                href={entry.frontmatter.live}
-                className="rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-colors hover:bg-accent"
-              >
-                View live ↗
-              </a>
-            )}
-            {entry.frontmatter.repo && (
-              <a
-                href={entry.frontmatter.repo}
-                className="rounded-full border border-foreground px-5 py-2 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
-              >
-                GitHub ↗
-              </a>
-            )}
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <p className="aside text-[clamp(1.6rem,3vw,2.75rem)] leading-[1.08] lg:col-span-8">
+            {fm.outcome}
+          </p>
+          <div className="lg:col-span-4">
+            <div className="flex flex-wrap gap-3">
+              {fm.live && (
+                <a href={fm.live} className="btn btn-solid">
+                  View live
+                </a>
+              )}
+              {fm.repo && (
+                <a href={fm.repo} className="btn btn-line">
+                  Source on GitHub
+                </a>
+              )}
+            </div>
           </div>
-        )}
+        </div>
+
+        <dl className="mt-12 grid grid-cols-2 border-y border-border sm:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div key={k} className="border-b border-border px-0 py-5 sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
+              <dt className="meta text-muted">{k}</dt>
+              <dd className="mt-1.5 text-lg font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
-      {/* Signature motif — PRD §4A progress rail */}
-      <nav aria-label="Story arc" className="mt-10 border-y border-border py-4">
-        <ol className="flex flex-wrap gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-muted">
-          {["Spark", "Shape", "Build", "Launch", "Capture", "Reflection"].map(
-            (s, i, arr) => (
-              <li key={s} className="flex items-center gap-3">
-                <span>{s}</span>
-                {i < arr.length - 1 && (
-                  <span aria-hidden="true" className="text-accent">
-                    →
-                  </span>
-                )}
-              </li>
-            )
-          )}
-        </ol>
-      </nav>
+      {fm.hero && (
+        <div className="wrap mt-10">
+          <div className="relative aspect-video overflow-hidden rounded-md border border-border bg-subtle">
+            <Image
+              src={fm.hero}
+              alt={fm.heroAlt ?? ""}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1112px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        </div>
+      )}
 
-      <div className="prose mt-10">
-        <MDXRemote source={entry.content} />
+      <div className="wrap mt-16 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <aside className="lg:col-span-3">
+          <ChapterRail chapters={chapters} />
+          <div className="mt-8 hidden w-40 lg:block">
+            <Poster
+              title={fm.title}
+              tags={fm.tags}
+              year={fm.date.slice(0, 4)}
+              status={fm.live ? "Live" : "Open source"}
+              src={fm.poster}
+              sizes="160px"
+            />
+          </div>
+        </aside>
+        <div className="prose lg:col-span-9">
+          <MDXRemote
+            source={entry.content}
+            components={{
+              h2: ({ children }) => <h2 id={slugify(String(children))}>{children}</h2>,
+            }}
+          />
+        </div>
       </div>
 
       <CaseStudyEnd slug={slug} />
 
-      <footer className="mt-16 max-w-2xl rounded-2xl border border-border bg-subtle p-7">
-        <ConnectForm compact />
+      {/* Next study: the page ends by pointing forward. */}
+      {next && next.slug !== slug && (
+        <Link
+          href={`/work/${next.slug}`}
+          className="group wrap mt-24 block border-t border-border pt-8"
+        >
+          <span className="meta text-muted">Next case study</span>
+          <span className="display mt-3 flex items-baseline justify-between gap-6 text-[clamp(3rem,10vw,9rem)] uppercase leading-[0.85] transition-colors group-hover:text-accent">
+            {next.frontmatter.title}
+            <span aria-hidden="true" className="shrink-0 transition-transform duration-300 group-hover:translate-x-3">
+              →
+            </span>
+          </span>
+        </Link>
+      )}
+
+      <footer className="wrap mt-20">
+        <div className="max-w-2xl rounded-md border border-border bg-subtle p-7">
+          <ConnectForm compact />
+        </div>
       </footer>
 
       <script
