@@ -3,6 +3,7 @@ import { KineticName } from "@/components/KineticName";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
+import { PosterDrift, ProcessRail, Toolbox, TypeBands } from "@/components/HomeScenes";
 import { HeroWall } from "@/components/wall/HeroWall";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
@@ -28,6 +29,16 @@ export default function Home() {
   }));
   const posts = getFeedPosts().slice(0, 3);
   const liveProjects = allProjects.filter((p) => p.live).length;
+
+  const posters = work
+    .filter((w) => w.frontmatter.hero)
+    .map((w) => ({
+      slug: w.slug,
+      title: w.frontmatter.title,
+      image: w.frontmatter.hero as string,
+      alt: w.frontmatter.heroAlt,
+    }));
+  const tools = [...new Set(work.flatMap((w) => w.frontmatter.tags ?? []))].slice(0, 8);
 
   const stats = [
     { n: allProjects.length, label: "public projects" },
@@ -106,6 +117,9 @@ export default function Home() {
         </dl>
       </section>
 
+      {/* Process — the page pins while the four steps slide past. */}
+      <ProcessRail />
+
       {/* Selected work — the index. */}
       <section aria-labelledby="work-heading" className="wrap pb-28 sm:pb-40">
         <div className="mb-10 flex items-end justify-between gap-6">
@@ -124,6 +138,24 @@ export default function Home() {
           </Link>
           : {allProjects.length} public repos, {liveProjects} of them live.
         </p>
+      </section>
+
+      <TypeBands rows={["Design → Code", "Poster → Product"]} />
+
+      {/* Posters drifting at different speeds. */}
+      <section aria-labelledby="posters-heading" className="py-10">
+        <h2 id="posters-heading" className="display wrap text-[clamp(3rem,9vw,8rem)] uppercase">
+          The <span className="aside normal-case">posters</span>
+        </h2>
+        <PosterDrift items={posters} />
+      </section>
+
+      {/* Toolbox */}
+      <section aria-labelledby="tools-heading" className="py-20 sm:py-32">
+        <h2 id="tools-heading" className="meta wrap mb-10 text-accent">
+          Tools I keep reaching for
+        </h2>
+        <Toolbox words={tools} />
       </section>
 
       {/* Now + writing */}
