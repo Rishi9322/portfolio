@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   const liveCount = allProjects.filter((p) => p.live).length;
-  let n = 0;
+  // Running project number per group, computed up front (no mutation while rendering).
+  const starts = projectGroups.reduce<number[]>(
+    (acc, g, i) => [...acc, (acc[i - 1] ?? 0) + (projectGroups[i - 1]?.projects.length ?? 0)],
+    []
+  );
 
   return (
     <div className="wrap pb-24 pt-14">
@@ -36,7 +40,7 @@ export default function ProjectsPage() {
         </p>
       </header>
 
-      {projectGroups.map((group) => (
+      {projectGroups.map((group, gi) => (
         <section key={group.id} aria-labelledby={`${group.id}-heading`} className="pt-20">
           <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 md:flex-row md:items-end">
             <h2 id={`${group.id}-heading`} className="display text-[clamp(2.75rem,7vw,6.5rem)] uppercase">
@@ -46,8 +50,8 @@ export default function ProjectsPage() {
           </div>
 
           <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {group.projects.map((p) => {
-              n += 1;
+            {group.projects.map((p, pi) => {
+              const n = starts[gi] + pi + 1;
               return (
                 <li key={p.name}>
                   <article className="card-lift group flex h-full flex-col">
@@ -65,10 +69,15 @@ export default function ProjectsPage() {
                       <div
                         aria-hidden="true"
                         className="zoom-frame relative aspect-16/10 overflow-hidden rounded-md border border-border bg-subtle transition-colors group-hover:border-accent"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(color-mix(in srgb, var(--foreground) 22%, transparent) 1px, transparent 1px)",
+                          backgroundSize: "16px 16px",
+                        }}
                       >
                         <span
-                          className="display absolute -bottom-4 left-4 text-accent"
-                          style={{ fontSize: "9rem", lineHeight: 0.8 }}
+                          className="display absolute -bottom-5 left-5 text-accent"
+                          style={{ fontSize: "10rem", lineHeight: 0.8 }}
                         >
                           {p.name[0]}
                         </span>

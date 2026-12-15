@@ -9,7 +9,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
   word is simply lit.
 */
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
+  const opacity = useTransform(progress, range, [0.4, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block pr-[0.25em]">
       {word}

@@ -14,13 +14,13 @@ export function NavLinks() {
         key={item.href}
         href={item.href}
         aria-current={active ? "page" : undefined}
-        className={`group relative flex min-h-11 shrink-0 items-center gap-1.5 px-2.5 transition-colors hover:text-accent ${
+        className={`group relative flex min-h-11 shrink-0 items-center gap-1.5 px-2 sm:px-2.5 transition-colors hover:text-accent ${
           active ? "text-accent" : "text-foreground/80"
         }`}
       >
         <span
           aria-hidden="true"
-          className={`size-1.5 rounded-full bg-accent transition-transform ${
+          className={`hidden size-1.5 rounded-full bg-accent transition-transform sm:block ${
             active ? "scale-100" : "scale-0 group-hover:scale-100"
           }`}
         />

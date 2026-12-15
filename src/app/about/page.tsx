@@ -120,7 +120,7 @@ export default function AboutPage() {
         </aside>
 
         <div className="flex max-w-2xl flex-col gap-7 font-serif text-xl leading-relaxed sm:text-[1.65rem] sm:leading-[1.5] lg:col-span-8">
-          <p className="first-letter:float-left first-letter:mr-3 first-letter:font-[family-name:var(--font-display)] first-letter:text-[5.5rem] first-letter:font-extrabold first-letter:leading-[0.8] first-letter:text-accent">
+          <p>
             I’m Rishi Poddar — a software engineer and full-stack developer
             from Mumbai, finishing my B.Sc. in Information Technology at
             Thakur College in May 2026. Right now I’m a Software Developer
@@ -164,7 +164,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="experience" className="wrap mt-28">
         <h2 id="experience" className={sectionTitle}>
-          Experi<span className="aside normal-case">ence</span>
+          Where I’ve <span className="aside normal-case">worked</span>
         </h2>
         <ul className="mt-10 border-t border-border">
           {EXPERIENCE.map((e) => (
@@ -205,7 +205,7 @@ export default function AboutPage() {
 
         <section aria-labelledby="community">
           <h2 id="community" className={sectionTitle}>
-            Commu<span className="aside normal-case">nity</span>
+            Out in the <span className="aside normal-case">community</span>
           </h2>
           <ul className="mt-8 flex flex-col gap-5 font-serif text-xl text-muted">
             <li className="border-l-2 border-accent pl-5">

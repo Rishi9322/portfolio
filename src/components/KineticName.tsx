@@ -70,7 +70,7 @@ export function KineticName({ lines }: { lines: string[] }) {
   return (
     <h1
       ref={root}
-      className="display select-none text-[clamp(4.5rem,min(21vw,30svh),22rem)] uppercase leading-[0.82] tracking-[-0.03em]"
+      className="display select-none text-[clamp(4.5rem,min(30vw,25svh),16rem)] lg:text-[clamp(4.5rem,min(21vw,25svh),16rem)] uppercase leading-[0.82] tracking-[-0.03em]"
     >
       <span className="sr-only">{lines.join(" ")}</span>
       {lines.map((line, li) => (

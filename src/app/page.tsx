@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { KineticName } from "@/components/KineticName";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
+import { HeroWall } from "@/components/wall/HeroWall";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
 import { getWork, getFeedPosts } from "@/lib/content";
@@ -37,9 +37,21 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero — the name is the instrument. */}
-      <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden">
-        <div className="wrap meta flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
+      {/* Hero — the name is the instrument; the poster wall floats behind it in 3D. */}
+      <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+        <HeroWall
+          items={work
+            .filter((w) => w.frontmatter.hero)
+            .slice(0, 4)
+            .map((w) => ({
+              slug: w.slug,
+              title: w.frontmatter.title,
+              image: w.frontmatter.hero as string,
+              year: w.frontmatter.date.slice(0, 4),
+            }))}
+        />
+
+        <div className="wrap meta pointer-events-none relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
           <span className="flex items-center gap-2.5 text-foreground">
             <span className="relative flex size-2.5">
               <span className="ping absolute inset-0 rounded-full" aria-hidden="true" />
@@ -51,44 +63,11 @@ export default function Home() {
           <span>Portfolio &rsquo;26</span>
         </div>
 
-        <div className="wrap grid w-full items-center gap-10 py-6 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <KineticName lines={["Rishi", "Poddar"]} />
-          </div>
-
-          {/* Two featured studies fill the right side: the poster wall, in screenshots. */}
-          <ul className="relative hidden lg:col-span-4 lg:flex lg:flex-col lg:gap-5" aria-label="Featured case studies">
-            {index.slice(0, 2).map((it, i) => (
-              <li key={it.slug} className={i === 0 ? "-rotate-2" : "ml-8 rotate-2"}>
-                <Link
-                  href={`/work/${it.slug}`}
-                  className="card-lift group block rounded-md border border-border bg-subtle p-2 transition-colors hover:border-accent"
-                >
-                  <span className="zoom-frame relative block aspect-16/10 overflow-hidden rounded-sm">
-                    {it.image && (
-                      <Image
-                        src={it.image}
-                        alt={it.imageAlt ?? ""}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 24vw, 0px"
-                        className="object-cover object-top"
-                      />
-                    )}
-                  </span>
-                  <span className="flex items-baseline justify-between gap-3 px-1 pb-1 pt-3">
-                    <span className="display text-2xl uppercase transition-colors group-hover:text-accent">
-                      {it.title}
-                    </span>
-                    <span className="meta shrink-0 text-muted">{it.year}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="wrap pointer-events-none relative z-10 w-full py-6">
+          <KineticName lines={["Rishi", "Poddar"]} />
         </div>
 
-        <div className="wrap grid w-full items-end gap-8 pb-10 lg:grid-cols-12">
+        <div className="wrap pointer-events-none relative z-10 grid w-full items-end gap-8 pb-10 lg:grid-cols-12">
           <p className="aside text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[1.02] lg:col-span-7">
             designs the poster, then ships the product.
           </p>

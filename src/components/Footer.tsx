@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="on-accent overflow-hidden bg-accent text-background">
       <div className="wrap pb-10 pt-16 sm:pt-24">
         <p className="meta">Hiring, freelance, or just curious?</p>
-        <Link href="/contact" className="group mt-4 block" aria-label="Contact: let's build something">
+        <Link href="/contact" className="group mt-4 block">
           <span className="display block text-[clamp(4rem,17vw,17rem)] uppercase leading-[0.8]">
             Let&rsquo;s build
           </span>

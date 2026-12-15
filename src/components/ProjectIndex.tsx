@@ -45,7 +45,13 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
           <li key={it.slug} className="border-b border-border">
             <Link
               href={`/work/${it.slug}`}
-              onPointerEnter={(e) => e.pointerType === "mouse" && setHover(i)}
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "mouse") return;
+                // Place the preview at the cursor straight away (no move needed after a scroll).
+                x.set(e.clientX + 28);
+                y.set(e.clientY - 120);
+                setHover(i);
+              }}
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
               className="group grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-3 py-7 transition-[padding,color] duration-300 hover:pl-3 hover:text-accent focus-visible:pl-3 md:grid-cols-[5rem_1fr_auto] md:gap-x-8 md:py-10"

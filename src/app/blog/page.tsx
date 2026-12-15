@@ -32,7 +32,7 @@ export default function BlogPage() {
         {posts.map((p, i) => {
           const inner = (
             <>
-              <span className="display text-[clamp(3rem,7vw,6rem)] leading-none text-foreground/15 transition-colors group-hover:text-accent">
+              <span aria-hidden="true" className="display text-[clamp(3rem,7vw,6rem)] leading-none text-foreground/40 transition-colors group-hover:text-accent">
                 {String(posts.length - i).padStart(2, "0")}
               </span>
               <span className="block">
@@ -49,7 +49,7 @@ export default function BlogPage() {
             </>
           );
           const cls =
-            "group grid grid-cols-[auto_1fr] items-start gap-x-6 py-10 transition-[padding] duration-300 hover:pl-3 sm:gap-x-10";
+            "group grid grid-cols-[4.25rem_1fr] items-start gap-x-4 py-10 sm:grid-cols-[8.5rem_1fr] transition-[padding] duration-300 hover:pl-3";
           return (
             <li key={p.key} className="border-b border-border">
               {p.external ? (
