@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Instrument_Serif, DM_Mono, Newsreader } from "next
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import { CookieConsent } from "@/components/CookieConsent";
-import { CustomCursor } from "@/components/CustomCursor";
+import { MagneticButtons } from "@/components/MagneticButtons";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { WebMCPTools, type WebMCPData } from "@/components/WebMCPTools";
 import { getWork, getFeedPosts } from "@/lib/content";
@@ -163,7 +163,7 @@ export default function RootLayout({
           Analytics stays outside it — it is cookieless.
         */}
         <CookieConsent />
-        <CustomCursor />
+        <MagneticButtons />
         <WebMCPTools data={mcpData} />
       </body>
     </html>
