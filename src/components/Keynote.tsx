@@ -292,7 +292,7 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
   return (
     <section ref={ref} aria-labelledby="spin-heading" className="relative h-[340svh]">
       <div className="sticky top-0 grid h-svh place-items-center overflow-hidden">
-        <h2 id="spin-heading" className="display absolute left-0 right-0 top-[11svh] text-center text-[clamp(2rem,5vw,4.5rem)] uppercase">
+        <h2 id="spin-heading" className="display absolute left-0 right-0 top-[17svh] text-center sm:top-[11svh] text-[clamp(2rem,5vw,4.5rem)] uppercase">
           Every detail, <span className="aside normal-case text-accent">considered.</span>
         </h2>
         <motion.div style={{ opacity: op, y: rise }} className="relative [perspective:1800px]">
