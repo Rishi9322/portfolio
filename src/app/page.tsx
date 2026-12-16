@@ -1,10 +1,9 @@
 import Link from "next/link";
-import { KineticName } from "@/components/KineticName";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, Toolbox, TypeBands, ZoomPoster } from "@/components/HomeScenes";
-import { HeroWall } from "@/components/wall/HeroWall";
+import { SpotlightHero } from "@/components/SpotlightHero";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
 import { getWork, getFeedPosts } from "@/lib/content";
@@ -61,7 +60,7 @@ export default function Home() {
       <ScrollDial />
       {/* Hero — the name is the instrument; the poster wall floats behind it in 3D. */}
       <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
-        <HeroWall
+        <SpotlightHero
           items={work
             .filter((w) => w.frontmatter.hero)
             .slice(0, 4)
@@ -69,7 +68,6 @@ export default function Home() {
               slug: w.slug,
               title: w.frontmatter.title,
               image: w.frontmatter.hero as string,
-              year: w.frontmatter.date.slice(0, 4),
             }))}
         />
 
@@ -83,11 +81,8 @@ export default function Home() {
             Open to work
           </span>
           <LocalClock />
+          <span className="hidden lg:inline">Move to expose · hold to flood</span>
           <span>Portfolio &rsquo;26</span>
-        </div>
-
-        <div className="wrap pointer-events-none relative z-10 w-full py-6">
-          <KineticName lines={["Rishi", "Poddar"]} />
         </div>
 
         <div className="wrap pointer-events-none relative z-10 grid w-full items-end gap-8 pb-10 lg:grid-cols-12">

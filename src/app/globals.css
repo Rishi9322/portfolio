@@ -396,3 +396,22 @@ body::after {
     opacity: 0;
   }
 }
+
+/* Hero posters drift slowly under the spotlight. */
+@keyframes poster-drift {
+  from {
+    transform: translateY(-5%) scale(1.15);
+  }
+  to {
+    transform: translateY(5%) scale(1.15);
+  }
+}
+.poster-drift {
+  animation: poster-drift 16s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-drift {
+    animation: none;
+    transform: scale(1.1);
+  }
+}

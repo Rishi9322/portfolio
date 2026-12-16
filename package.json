@@ -11,8 +11,6 @@
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",
     "@next/third-parties": "^16.3.0",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
     "@sentry/nextjs": "^10.69.0",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.42.2",
@@ -21,15 +19,13 @@
     "next": "16.2.12",
     "next-mdx-remote": "^6.0.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "three": "^0.187.0"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.12",
     "shadcn": "^4.24.1",
