@@ -31,28 +31,99 @@ function useScene() {
   return { ref, p: scrollYProgress };
 }
 
-/* ── 1. Intro: a dot opens into the name, which swells from thin to heavy ── */
+/* ── 1. Intro: a camera iris opens onto the name, which swells thin to heavy ── */
+
+const ease = (v: number) => {
+  const o = Math.min(1, Math.max(0, v));
+  return o * o * (3 - 2 * o);
+};
+const hexagon = (r: number, deg: number) =>
+  `polygon(${[0, 1, 2, 3, 4, 5]
+    .map((i) => {
+      const a = ((deg + i * 60) * Math.PI) / 180;
+      return `calc(50% + ${(r * Math.cos(a)).toFixed(2)}vmax) calc(50% + ${(r * Math.sin(a)).toFixed(2)}vmax)`;
+    })
+    .join(",")})`;
+const HEX = [0, 1, 2, 3, 4, 5].map((i) => [50 * Math.cos((i * 60 * Math.PI) / 180), 50 * Math.sin((i * 60 * Math.PI) / 180)]);
 
 function Intro() {
   const { ref, p } = useScene();
-  const hint = useTransform(p, [0, 0.06], [1, 0]);
-  const small = useTransform(p, [0, 0.08, 0.22, 0.32], [0, 1, 1, 0]);
-  const clip = useTransform(p, [0.18, 0.5], ["circle(0.35% at 50% 50%)", "circle(80% at 50% 50%)"]);
+  const o = useTransform(p, (v) => ease((v - 0.1) / 0.4));
+  const clip = useTransform(o, (v) => hexagon(v * 86, -35 + v * 95));
+  const irisScale = useTransform(o, (v) => (v * 86 + 0.01) / 50);
+  const irisRot = useTransform(o, (v) => -35 + v * 95);
+  const ringRot = useTransform(p, [0, 0.6], [0, 200]);
+  const ringOp = useTransform(p, [0.05, 0.3], [1, 0]);
+  const hud = useTransform(p, [0.0, 0.06, 0.55, 0.7], [0, 1, 1, 0]);
+  const fstop = useTransform(o, (v) => `f/${(22 - v * 20.6).toFixed(1)}`);
+  const shutter = useTransform(o, (v) => `1/${Math.round(30 + v * 220)}`);
+  const small = useTransform(p, [0, 0.07, 0.2, 0.3], [0, 1, 1, 0]);
+  const hint = useTransform(p, [0, 0.05], [1, 0]);
   const wdth = useTransform(p, [0.45, 0.92], [75, 100]);
   const wght = useTransform(p, [0.45, 0.92], [200, 800]);
   const fvs = useTransform([wdth, wght], ([a, b]: number[]) => `"wdth" ${a}, "wght" ${Math.round(b)}`);
   const nameOp = useTransform(p, [0.42, 0.56], [0, 1]);
   const sub = useTransform(p, [0.86, 0.97], [0, 1]);
+  const corner = "absolute size-8 border-foreground/50";
   return (
-    <section ref={ref} className="relative h-[320svh]">
+    <section ref={ref} className="relative h-[340svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
+        {/* The lens: a rotating dial ring and a six-bladed iris that opens as you scroll. */}
+        <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
+          <motion.svg
+            style={{ rotate: ringRot, opacity: ringOp }}
+            viewBox="-50 -50 100 100"
+            className="absolute size-[min(86vmin,46rem)]"
+          >
+            <circle r="48" fill="none" className="stroke-foreground/30" strokeWidth="0.3" />
+            <circle r="44" fill="none" className="stroke-foreground/60" strokeWidth="1.2" strokeDasharray="0.25 2.2" />
+            <circle r="40" fill="none" className="stroke-accent" strokeWidth="0.4" strokeDasharray="6 3" />
+          </motion.svg>
+          <motion.svg
+            style={{ scale: irisScale, rotate: irisRot }}
+            viewBox="-50 -50 100 100"
+            className="absolute size-[100vmax]"
+          >
+            <polygon
+              points={HEX.map((h) => h.join(",")).join(" ")}
+              fill="none"
+              className="stroke-accent"
+              strokeWidth="1.5"
+              vectorEffect="non-scaling-stroke"
+            />
+            {HEX.map(([x, y], i) => (
+              <line key={i} x1="0" y1="0" x2={x} y2={y} className="stroke-foreground/40" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            ))}
+          </motion.svg>
+        </div>
+
+        {/* Viewfinder: brackets, a crosshair and readouts that count as the iris opens. */}
+        <motion.div style={{ opacity: hud }} aria-hidden="true" className="pointer-events-none absolute inset-x-6 bottom-6 top-24 sm:inset-x-10 sm:bottom-10 sm:top-28">
+          <span className={`${corner} left-0 top-0 border-l border-t`} />
+          <span className={`${corner} right-0 top-0 border-r border-t`} />
+          <span className={`${corner} bottom-0 left-0 border-b border-l`} />
+          <span className={`${corner} bottom-0 right-0 border-b border-r`} />
+          <p className="meta absolute left-12 top-1 text-foreground">
+            <motion.span>{fstop}</motion.span>
+          </p>
+          <p className="meta absolute right-12 top-1 text-foreground">
+            <motion.span>{shutter}</motion.span>
+          </p>
+          <p className="meta absolute bottom-1 left-12 text-muted">ISO 100</p>
+          <p className="meta absolute bottom-1 right-12 text-muted">RP · 26</p>
+        </motion.div>
+
         <motion.p
           style={{ opacity: small }}
-          className="meta absolute inset-x-0 top-[40%] text-center text-foreground"
+          className="meta absolute inset-x-0 top-[24%] text-center text-foreground sm:top-[26%]"
         >
           Introducing
         </motion.p>
-        <motion.div style={{ clipPath: clip }} className="on-accent absolute inset-0 grid place-items-center bg-accent text-background">
+
+        <motion.div
+          style={{ clipPath: clip }}
+          className="on-accent absolute inset-0 grid place-items-center bg-accent text-background"
+        >
           <div className="text-center">
             <motion.h1
               style={{ opacity: nameOp, fontVariationSettings: fvs }}
@@ -66,8 +137,8 @@ function Intro() {
             </motion.p>
           </div>
         </motion.div>
-        <motion.p style={{ opacity: hint }} className="meta absolute inset-x-0 bottom-8 text-center text-muted">
-          Scroll
+        <motion.p style={{ opacity: hint }} className="meta absolute inset-x-0 bottom-14 text-center text-muted sm:bottom-16">
+          Scroll to open the aperture
         </motion.p>
       </div>
     </section>
@@ -284,6 +355,7 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
   const rot = useTransform(p, [0.05, 0.85], [0, 540]);
   const rise = useTransform(p, [0, 0.15], [90, 0]);
   const op = useTransform(p, [0, 0.12], [0, 1]);
+  const finish = useTransform(p, [0.2, 0.42], ["#e0b24a", "#efeae0"]);
   const sheen = useTransform(rot, (v) => {
     const x = (((v % 180) + 180) % 180) / 180;
     return `linear-gradient(105deg, transparent ${x * 120 - 30}%, rgba(255,255,255,0.28) ${x * 120 - 15}%, transparent ${x * 120}%)`;
@@ -300,7 +372,7 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
             style={{ rotateY: rot, rotateX: -8 }}
             className="relative aspect-[3/4] w-[min(72vw,24rem)] [transform-style:preserve-3d]"
           >
-            <div className={`${face} on-accent flex flex-col justify-between bg-accent p-7 text-background shadow-[0_40px_120px_-20px_rgba(224,178,74,0.45)]`}>
+            <motion.div style={{ backgroundColor: finish }} className={`${face} on-accent flex flex-col justify-between bg-accent p-7 text-background shadow-[0_40px_120px_-20px_rgba(224,178,74,0.45)]`}>
               <p className="meta flex justify-between">
                 <span>RP / 26</span>
                 <span>Mumbai</span>
@@ -311,7 +383,7 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
                 <p className="aside mt-1 text-2xl">software engineer &amp; designer</p>
               </div>
               <motion.div style={{ backgroundImage: sheen }} className="pointer-events-none absolute inset-0" />
-            </div>
+            </motion.div>
             <div
               className={`${face} flex flex-col justify-between border border-border bg-subtle p-7`}
               style={{ transform: "rotateY(180deg)" }}
@@ -346,12 +418,15 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
           </motion.div>
         </motion.div>
         <Callout p={p} at={[0.08, 0.28]} side="l">
-          Cut from vermilion. One accent, one idea.
+          Cut from ochre. One accent, one idea.
         </Callout>
         <Callout p={p} at={[0.3, 0.52]} side="r">
           {count} public projects on file.
         </Callout>
-        <Callout p={p} at={[0.55, 0.8]} side="l">
+        <Callout p={p} at={[0.5, 0.72]} side="l">
+          Two finishes. Same badge.
+        </Callout>
+        <Callout p={p} at={[0.74, 0.96]} side="r">
           Open to freelance and full-time.
         </Callout>
       </div>
