@@ -20,6 +20,9 @@ export type KeynoteData = {
   fold: { href: string; title: string; image: string; alt: string };
   specs: { label: string; value: number | string }[];
   stack: string[];
+  gauge: { value: number; total: number };
+  contact: { email: string; github: string; linkedin: string };
+  count: number;
 };
 
 function useScene() {
@@ -75,15 +78,15 @@ function Intro() {
 
 function Open({ stage }: { stage: KeynoteData["stage"] }) {
   const { ref, p } = useScene();
-  const left = useTransform(p, [0.12, 0.62], ["0%", "-100%"]);
-  const right = useTransform(p, [0.12, 0.62], ["0%", "100%"]);
+  const left = useTransform(p, [0.12, 0.62], [0, -104]);
+  const right = useTransform(p, [0.12, 0.62], [0, 104]);
   const zoom = useTransform(p, [0.1, 0.8], [1.25, 1]);
   const text = useTransform(p, [0.5, 0.75], [0, 1]);
-  const door = "absolute top-0 flex h-full w-1/2 items-center bg-background";
+  const door = "absolute top-0 flex h-full w-1/2 items-center bg-background [backface-visibility:hidden]";
   const word = "display text-[clamp(8rem,34vw,32rem)] leading-[0.8] uppercase";
   return (
     <section ref={ref} aria-labelledby="open-heading" className="relative h-[300svh]">
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden [perspective:1800px]">
         <motion.div style={{ scale: zoom }} className="absolute inset-0 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {stage.map((s) => (
             <div key={s.image} className="relative overflow-hidden">
@@ -98,10 +101,10 @@ function Open({ stage }: { stage: KeynoteData["stage"] }) {
             <span className="block">in one place.</span>
           </h2>
         </motion.div>
-        <motion.div style={{ x: left }} aria-hidden="true" className={`${door} left-0 justify-end border-r border-border`}>
+        <motion.div style={{ rotateY: left }} aria-hidden="true" className={`${door} left-0 origin-left justify-end border-r border-border`}>
           <span className={word}>Op</span>
         </motion.div>
-        <motion.div style={{ x: right }} aria-hidden="true" className={`${door} right-0 justify-start border-l border-border`}>
+        <motion.div style={{ rotateY: right }} aria-hidden="true" className={`${door} right-0 origin-right justify-start border-l border-border`}>
           <span className={word}>en</span>
         </motion.div>
       </div>
@@ -260,7 +263,103 @@ function Unfold({ fold }: { fold: KeynoteData["fold"] }) {
   );
 }
 
-/* ── 5. Specs: bone slide, rows draw in and the numbers count up ───────── */
+/* ── 5. Spin: the badge turns in 3D and its anatomy is called out ──────── */
+
+function Callout({ p, at, side, children }: { p: MotionValue<number>; at: [number, number]; side: "l" | "r"; children: React.ReactNode }) {
+  const op = useTransform(p, [at[0], at[0] + 0.06, at[1] - 0.06, at[1]], [0, 1, 1, 0]);
+  const x = useTransform(p, [at[0], at[0] + 0.08], [side === "l" ? 24 : -24, 0]);
+  return (
+    <motion.div
+      style={{ opacity: op, x }}
+      className={`absolute top-1/2 hidden w-56 -translate-y-1/2 items-center gap-3 lg:flex ${side === "l" ? "left-[6%] flex-row-reverse text-right" : "right-[6%]"}`}
+    >
+      <span className="h-px w-16 shrink-0 bg-accent" />
+      <p className="font-serif text-xl">{children}</p>
+    </motion.div>
+  );
+}
+
+function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: number }) {
+  const { ref, p } = useScene();
+  const rot = useTransform(p, [0.05, 0.85], [0, 540]);
+  const rise = useTransform(p, [0, 0.15], [90, 0]);
+  const op = useTransform(p, [0, 0.12], [0, 1]);
+  const sheen = useTransform(rot, (v) => {
+    const x = (((v % 180) + 180) % 180) / 180;
+    return `linear-gradient(105deg, transparent ${x * 120 - 30}%, rgba(255,255,255,0.28) ${x * 120 - 15}%, transparent ${x * 120}%)`;
+  });
+  const face = "absolute inset-0 overflow-hidden rounded-2xl [backface-visibility:hidden]";
+  return (
+    <section ref={ref} aria-labelledby="spin-heading" className="relative h-[340svh]">
+      <div className="sticky top-0 grid h-svh place-items-center overflow-hidden">
+        <h2 id="spin-heading" className="display absolute left-0 right-0 top-[11svh] text-center text-[clamp(2rem,5vw,4.5rem)] uppercase">
+          Every detail, <span className="aside normal-case text-accent">considered.</span>
+        </h2>
+        <motion.div style={{ opacity: op, y: rise }} className="relative [perspective:1800px]">
+          <motion.div
+            style={{ rotateY: rot, rotateX: -8 }}
+            className="relative aspect-[3/4] w-[min(72vw,24rem)] [transform-style:preserve-3d]"
+          >
+            <div className={`${face} on-accent flex flex-col justify-between bg-accent p-7 text-background shadow-[0_40px_120px_-20px_rgba(255,90,44,0.45)]`}>
+              <p className="meta flex justify-between">
+                <span>RP / 26</span>
+                <span>Mumbai</span>
+              </p>
+              <p className="display text-[clamp(9rem,26vw,16rem)] leading-[0.7]">R</p>
+              <div>
+                <p className="display text-3xl uppercase">Rishi Poddar</p>
+                <p className="aside mt-1 text-2xl">software engineer &amp; designer</p>
+              </div>
+              <motion.div style={{ backgroundImage: sheen }} className="pointer-events-none absolute inset-0" />
+            </div>
+            <div
+              className={`${face} flex flex-col justify-between border border-border bg-subtle p-7`}
+              style={{ transform: "rotateY(180deg)" }}
+            >
+              <p className="meta flex justify-between text-muted">
+                <span>Say hello</span>
+                <span>✺</span>
+              </p>
+              <ul className="space-y-4 font-serif text-xl">
+                <li>
+                  <span className="meta block text-accent">Email</span>
+                  <a href={`mailto:${contact.email}`} className="break-all hover:text-accent">
+                    {contact.email}
+                  </a>
+                </li>
+                <li>
+                  <span className="meta block text-accent">GitHub</span>
+                  <a href={contact.github} className="hover:text-accent">
+                    {contact.github.replace("https://", "")}
+                  </a>
+                </li>
+                <li>
+                  <span className="meta block text-accent">LinkedIn</span>
+                  <a href={contact.linkedin} className="break-all hover:text-accent">
+                    {contact.linkedin.replace("https://", "").replace("www.", "")}
+                  </a>
+                </li>
+              </ul>
+              <p className="aside text-2xl text-muted">posters first, code second.</p>
+              <motion.div style={{ backgroundImage: sheen }} className="pointer-events-none absolute inset-0" />
+            </div>
+          </motion.div>
+        </motion.div>
+        <Callout p={p} at={[0.08, 0.28]} side="l">
+          Cut from vermilion. One accent, one idea.
+        </Callout>
+        <Callout p={p} at={[0.3, 0.52]} side="r">
+          {count} public projects on file.
+        </Callout>
+        <Callout p={p} at={[0.55, 0.8]} side="l">
+          Open to freelance and full-time.
+        </Callout>
+      </div>
+    </section>
+  );
+}
+
+/* ── 6. Specs: bone slide, rows draw in and the numbers count up ───────── */
 
 function Count({ to, p, from }: { to: number; p: MotionValue<number>; from: number }) {
   const n = useTransform(p, [from, from + 0.2], [0, to], { clamp: true });
@@ -287,8 +386,10 @@ function SpecRow({ s, i, p }: { s: KeynoteData["specs"][number]; i: number; p: M
   );
 }
 
-function Specs({ specs, stack }: { specs: KeynoteData["specs"]; stack: string[] }) {
+function Specs({ specs, stack, gauge }: { specs: KeynoteData["specs"]; stack: string[]; gauge: KeynoteData["gauge"] }) {
   const { ref, p } = useScene();
+  const C = 2 * Math.PI * 54;
+  const dash = useTransform(p, [0.15, 0.7], [C, C * (1 - gauge.value / gauge.total)]);
   const tail = useTransform(p, [0.7, 0.9], [0, 1]);
   return (
     <section ref={ref} aria-labelledby="specs-heading" className="relative h-[260svh]">
@@ -296,6 +397,25 @@ function Specs({ specs, stack }: { specs: KeynoteData["specs"]; stack: string[] 
         <div className="wrap grid w-full gap-10 lg:grid-cols-12">
           <h2 id="specs-heading" className="display text-[clamp(4rem,12vw,11rem)] uppercase lg:col-span-5">
             Specs<span className="aside normal-case text-accent">.</span>
+            <span className="mt-8 block w-40 sm:w-52" aria-hidden="true">
+              <svg viewBox="0 0 120 120" className="-rotate-90">
+                <circle cx="60" cy="60" r="54" fill="none" strokeWidth="6" className="stroke-background/15" />
+                <motion.circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={C}
+                  style={{ strokeDashoffset: dash }}
+                  className="stroke-accent"
+                />
+              </svg>
+            </span>
+            <span className="meta mt-3 block normal-case tracking-normal opacity-70">
+              {gauge.value} of {gauge.total} live on the web
+            </span>
           </h2>
           <div className="lg:col-span-7">
             <dl>
@@ -313,7 +433,7 @@ function Specs({ specs, stack }: { specs: KeynoteData["specs"]; stack: string[] 
   );
 }
 
-/* ── 6. Finale: "Available now." ───────────────────────────────────────── */
+/* ── 7. Finale: "Available now." ───────────────────────────────────────── */
 
 function Finale() {
   const { ref, p } = useScene();
@@ -396,7 +516,8 @@ export function Keynote({ data }: { data: KeynoteData }) {
       <Open stage={data.stage} />
       <Chapters steps={data.steps} />
       <Unfold fold={data.fold} />
-      <Specs specs={data.specs} stack={data.stack} />
+      <Spin contact={data.contact} count={data.count} />
+      <Specs specs={data.specs} stack={data.stack} gauge={data.gauge} />
       <Finale />
     </>
   );

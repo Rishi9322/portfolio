@@ -2,6 +2,7 @@ import { Keynote, type KeynoteData } from "@/components/Keynote";
 import { ScrollDial } from "@/components/HomeScenes";
 import { getWork } from "@/lib/content";
 import { allProjects } from "@/lib/projects";
+import { site } from "@/lib/site";
 
 /* The home page is a product launch for one person: a scroll-driven keynote. */
 export default function Home() {
@@ -59,6 +60,9 @@ export default function Home() {
       { label: "Newest build", value: "Dec 2026" },
     ],
     stack,
+    gauge: { value: live, total: allProjects.length },
+    contact: { email: site.email, github: site.social.github, linkedin: site.social.linkedin },
+    count: allProjects.length,
   };
 
   return (
