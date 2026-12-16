@@ -51,6 +51,7 @@ function Intro() {
   const o = useTransform(p, (v) => ease((v - 0.1) / 0.4));
   const clip = useTransform(o, (v) => hexagon(v * 86, -35 + v * 95));
   const irisScale = useTransform(o, (v) => (v * 86 + 0.01) / 50);
+  const fieldOp = useTransform(o, (v) => (v > 0 ? 1 : 0));
   const irisRot = useTransform(o, (v) => -35 + v * 95);
   const ringRot = useTransform(p, [0, 0.6], [0, 200]);
   const ringOp = useTransform(p, [0.05, 0.3], [1, 0]);
@@ -121,7 +122,7 @@ function Intro() {
         </motion.p>
 
         <motion.div
-          style={{ clipPath: clip }}
+          style={{ clipPath: clip, opacity: fieldOp }}
           className="on-accent absolute inset-0 grid place-items-center bg-accent text-background"
         >
           <div className="text-center">
@@ -329,6 +330,46 @@ function Unfold({ fold }: { fold: KeynoteData["fold"] }) {
             See the case study
           </Link>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ── 4b. Contact sheet: a tilted film strip of frames slides past, frame counter ticking ── */
+
+function Film({ frames }: { frames: { image: string; alt: string; title: string }[] }) {
+  const { ref, p } = useScene();
+  const n = frames.length;
+  const x = useTransform(p, [0.08, 0.92], ["12vw", `${-(n * 34 - 70)}vw`]);
+  const rot = useTransform(p, [0, 0.5, 1], [-5, -2, -5]);
+  const head = useTransform(p, [0, 0.1, 0.9, 1], [0, 1, 1, 0]);
+  const frame = useTransform(p, (v) => String(Math.min(n, Math.max(1, Math.ceil(ease((v - 0.08) / 0.84) * n)))).padStart(2, "0"));
+  const holes = Array.from({ length: 60 });
+  return (
+    <section ref={ref} className="relative h-[320svh]">
+      <div className="sticky top-0 grid h-svh place-items-center overflow-hidden">
+        <motion.div style={{ opacity: head }} className="absolute inset-x-0 top-24 z-10 px-6 text-center sm:top-28">
+          <p className="meta text-accent">Contact sheet</p>
+          <h2 className="display mt-3 text-[clamp(2.2rem,6vw,5rem)] uppercase leading-[0.9]">Frames from the roll</h2>
+        </motion.div>
+        <motion.div style={{ x, rotate: rot }} className="mt-[14svh] flex w-max items-center gap-[2vw] bg-[#080808] px-[2vw] py-[3.2vw] shadow-[0_0_0_1px_var(--border)]">
+          {frames.map((f, i) => (
+            <div key={f.title} className="relative aspect-[3/2] w-[32vw] min-w-[17rem] bg-subtle">
+              <Image src={f.image} alt={f.alt} fill sizes="34vw" className="object-cover object-top" />
+              <span className="meta absolute -bottom-[2.3vw] left-0 text-accent">{String(i + 1).padStart(2, "0")}A</span>
+              <span className="meta absolute -bottom-[2.3vw] right-0 text-muted">{f.title}</span>
+            </div>
+          ))}
+          <div aria-hidden="true" className="absolute inset-x-0 top-[0.7vw] flex justify-around">
+            {holes.map((_, i) => <span key={i} className="h-[1.1vw] w-[0.8vw] rounded-[2px] bg-background" />)}
+          </div>
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-[0.7vw] flex justify-around">
+            {holes.map((_, i) => <span key={i} className="h-[1.1vw] w-[0.8vw] rounded-[2px] bg-background" />)}
+          </div>
+        </motion.div>
+        <p aria-hidden="true" className="meta absolute bottom-10 left-6 text-muted sm:left-10">
+          Frame <motion.span className="text-foreground">{frame}</motion.span> / {String(n).padStart(2, "0")}
+        </p>
       </div>
     </section>
   );
@@ -591,6 +632,7 @@ export function Keynote({ data }: { data: KeynoteData }) {
       <Open stage={data.stage} />
       <Chapters steps={data.steps} />
       <Unfold fold={data.fold} />
+      <Film frames={[...data.steps.map((t) => ({ image: t.image, alt: t.alt, title: t.title })), { image: data.fold.image, alt: data.fold.alt, title: data.fold.title }]} />
       <Spin contact={data.contact} count={data.count} />
       <Specs specs={data.specs} stack={data.stack} gauge={data.gauge} />
       <Finale />
