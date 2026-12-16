@@ -20,7 +20,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           width: "100%",
           height: "100%",
           background: "#000000",
-          color: "#efeae0",
+          color: "#00dbdb",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -31,7 +31,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <span>MADE BY RISHI  /  CASE STUDY</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ marginBottom: 24, fontSize: 26, letterSpacing: 3, color: "#ff5a2c", display: "flex" }}>{tags.toUpperCase()}</div>
+          <div style={{ marginBottom: 24, fontSize: 26, letterSpacing: 3, color: "#00dbdb", display: "flex" }}>{tags.toUpperCase()}</div>
           <div style={{ fontSize: title.length > 18 ? 104 : 140, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4, display: "flex" }}>
             {title.toUpperCase()}
           </div>
@@ -39,7 +39,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             {outcome.length > 150 ? outcome.slice(0, 147) + "..." : outcome}
           </div>
         </div>
-        <div style={{ height: 12, width: 220, background: "#ff5a2c", display: "flex" }} />
+        <div style={{ height: 12, width: 220, background: "#00dbdb", display: "flex" }} />
       </div>
     ),
     size

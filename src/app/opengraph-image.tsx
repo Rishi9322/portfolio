@@ -13,7 +13,7 @@ export default function Image() {
           width: "100%",
           height: "100%",
           background: "#000000",
-          color: "#efeae0",
+          color: "#00dbdb",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -26,11 +26,11 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 168, fontWeight: 800, lineHeight: 1, letterSpacing: -5, display: "flex", whiteSpace: "nowrap" }}>RISHI PODDAR</div>
-          <div style={{ marginTop: 36, fontSize: 44, color: "#ff5a2c", display: "flex" }}>
+          <div style={{ marginTop: 36, fontSize: 44, color: "#00dbdb", display: "flex" }}>
             Designs the poster, then ships the product.
           </div>
         </div>
-        <div style={{ height: 12, width: 220, background: "#ff5a2c", display: "flex" }} />
+        <div style={{ height: 12, width: 220, background: "#00dbdb", display: "flex" }} />
       </div>
     ),
     size

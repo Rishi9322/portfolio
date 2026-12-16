@@ -2,18 +2,17 @@
 
 /*
   Design tokens v4 — "darkroom".
-  Hybrid: teal-on-black structure (#000000 room, #000F0F surfaces, #004242 rules,
-  #00A8A8 supporting text), bone #EFEAE0 for reading, vermilion #FF5A2C as the one
-  warm accent, #00DBDB for things that are live. Rhythm comes from scale, rules
-  and the variable type axes.
+  Monochrome teal on black: #000000 room, #000F0F surfaces, #004242 rules,
+  #00A8A8 supporting text, #00DBDB light. Rhythm comes from scale, rules and the
+  variable type axes, not from extra colours.
 */
 :root {
   --background: #000000;
-  --foreground: #efeae0;
+  --foreground: #00dbdb;
   --muted: #00a8a8;
   --subtle: #000f0f;
-  --accent: #ff5a2c;
-  --teal: #00dbdb;
+  --accent: #00dbdb;
+  --teal: #00a8a8;
   --border: #004242;
 }
 
