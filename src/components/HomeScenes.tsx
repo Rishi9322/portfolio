@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 
 /*
   Scroll scenes for the landing page. Each one is driven by scroll position
@@ -47,7 +47,9 @@ export function ProcessRail() {
   const head = (
     <div className="wrap flex items-end justify-between gap-6">
       <h2 id="process-heading" className="display text-[clamp(3rem,9vw,8rem)] uppercase">
-        How it <span className="aside normal-case">gets made</span>
+        <Rise>
+          How it <span className="aside normal-case">gets made</span>
+        </Rise>
       </h2>
     </div>
   );
@@ -188,5 +190,175 @@ export function Toolbox({ words }: { words: string[] }) {
         <Tool key={w} word={w} i={i} />
       ))}
     </ul>
+  );
+}
+
+/* ─── 5. Hero: the name block peels away as you scroll off the first screen ─ */
+
+export function HeroPeel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const calm = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 700], [0, -140]);
+  const scale = useTransform(scrollY, [0, 700], [1, 0.9]);
+  const opacity = useTransform(scrollY, [0, 650], [1, 0]);
+  return (
+    <motion.div style={calm ? undefined : { y, scale, opacity }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
+/* ─── 6. Zoom poster: a small frame grows until the poster fills the screen ─ */
+
+export function ZoomPoster({
+  href,
+  image,
+  alt,
+  title,
+  line,
+}: {
+  href: string;
+  image: string;
+  alt?: string;
+  title: string;
+  line?: string;
+}) {
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const clip = useTransform(
+    scrollYProgress,
+    [0, 0.6],
+    ["inset(16% 30% 16% 30% round 28px)", "inset(0% 0% 0% 0% round 0px)"],
+  );
+  const zoom = useTransform(scrollYProgress, [0, 0.6], [1.3, 1]);
+  const text = useTransform(scrollYProgress, [0.55, 0.8], [0, 1]);
+  const lift = useTransform(scrollYProgress, [0.55, 0.8], [40, 0]);
+  const dim = useTransform(scrollYProgress, [0.5, 0.8], [0, 0.82]);
+
+  const body = (
+    <>
+      <motion.div style={calm ? undefined : { scale: zoom }} className="absolute inset-0">
+        <Image src={image} alt={alt ?? ""} fill sizes="100vw" className="object-cover object-top" />
+      </motion.div>
+      <motion.div style={calm ? { opacity: 0.82 } : { opacity: dim }} className="absolute inset-0 bg-background" />
+      <motion.div
+        style={calm ? undefined : { opacity: text, y: lift }}
+        className="wrap absolute inset-x-0 bottom-0 pb-12 sm:pb-16"
+      >
+        <p className="meta text-accent">Case study</p>
+        <p className="display mt-3 text-[clamp(3rem,10vw,9rem)] uppercase leading-[0.9]">{title}</p>
+        {line ? <p className="mt-4 max-w-xl font-serif text-xl text-foreground/85">{line}</p> : null}
+        <span className="btn btn-solid mt-6">Read it</span>
+      </motion.div>
+    </>
+  );
+
+  if (calm) {
+    return (
+      <section className="wrap py-20">
+        <Link href={href} className="relative block aspect-16/10 overflow-hidden rounded-md">
+          {body}
+        </Link>
+      </section>
+    );
+  }
+
+  return (
+    <section ref={ref} className="relative h-[260svh]">
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <motion.div style={{ clipPath: clip }} className="absolute inset-0">
+          <Link href={href} aria-label={`${title} case study`} className="absolute inset-0 block">
+            {body}
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── 7. Invert: a circle wipes the page to bone and the numbers count up ─── */
+
+function Count({ to, progress }: { to: number; progress: MotionValue<number> }) {
+  const n = useTransform(progress, [0.35, 0.8], [0, to], { clamp: true });
+  const text = useTransform(n, (v) => Math.round(v).toString());
+  return <motion.span>{text}</motion.span>;
+}
+
+export function InvertReveal({ stats }: { stats: { n: number; label: string }[] }) {
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const clip = useTransform(scrollYProgress, [0, 0.4], ["circle(0% at 50% 50%)", "circle(75% at 50% 50%)"]);
+  const rise = useTransform(scrollYProgress, [0.2, 0.5], [60, 0]);
+  const fade = useTransform(scrollYProgress, [0.2, 0.45], [0, 1]);
+
+  const content = (
+    <div className="wrap flex h-full flex-col justify-center gap-14">
+      <motion.h2
+        style={calm ? undefined : { y: rise, opacity: fade }}
+        className="display text-[clamp(4.5rem,17vw,16rem)] uppercase leading-[0.85]"
+      >
+        Ship <span className="aside normal-case text-accent">it.</span>
+      </motion.h2>
+      <dl className="grid gap-8 border-t border-background/25 pt-8 sm:grid-cols-3">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <dd className="display text-[clamp(4rem,9vw,8rem)] leading-[0.85] text-accent">
+              {calm ? s.n : <Count to={s.n} progress={scrollYProgress} />}
+            </dd>
+            <dt className="meta mt-3 opacity-70">{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+
+  if (calm) {
+    return <section className="bg-foreground py-24 text-background">{content}</section>;
+  }
+  return (
+    <section ref={ref} className="relative h-[260svh]">
+      <div className="sticky top-0 h-svh overflow-hidden">
+        <motion.div style={{ clipPath: clip }} className="absolute inset-0 bg-foreground text-background">
+          {content}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ─── 8. Rise: headings slide up out of a mask as they enter ─────────────── */
+
+export function Rise({ children }: { children: React.ReactNode }) {
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 98%", "start 70%"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["105%", "0%"]);
+  if (calm) return <>{children}</>;
+  return (
+    <span ref={ref} className="block overflow-hidden py-[0.12em] -my-[0.12em]">
+      <motion.span style={{ y }} className="block">
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+/* ─── 9. Dial: a small star that turns with the page, plus % read ────────── */
+
+export function ScrollDial() {
+  const calm = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 720]);
+  const pct = useTransform(scrollYProgress, (v) => `${Math.round(v * 100)}%`);
+  if (calm) return null;
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed bottom-5 right-5 z-30 hidden items-center gap-2 sm:flex">
+      <motion.span style={{ rotate }} className="text-2xl text-accent">
+        ✺
+      </motion.span>
+      <motion.span className="meta tabular-nums text-muted">{pct}</motion.span>
+    </div>
   );
 }

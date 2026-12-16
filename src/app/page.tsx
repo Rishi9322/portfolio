@@ -3,7 +3,7 @@ import { KineticName } from "@/components/KineticName";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
-import { PosterDrift, ProcessRail, Toolbox, TypeBands } from "@/components/HomeScenes";
+import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, Toolbox, TypeBands, ZoomPoster } from "@/components/HomeScenes";
 import { HeroWall } from "@/components/wall/HeroWall";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
@@ -38,6 +38,16 @@ export default function Home() {
       image: w.frontmatter.hero as string,
       alt: w.frontmatter.heroAlt,
     }));
+  const zl = work.find((w) => w.slug === "sentimentai") ?? work.find((w) => w.frontmatter.hero);
+  const zoom = zl
+    ? {
+        slug: zl.slug,
+        title: zl.frontmatter.title,
+        image: zl.frontmatter.hero as string,
+        alt: zl.frontmatter.heroAlt,
+        line: zl.frontmatter.outcome,
+      }
+    : null;
   const tools = [...new Set(work.flatMap((w) => w.frontmatter.tags ?? []))].slice(0, 8);
 
   const stats = [
@@ -48,6 +58,7 @@ export default function Home() {
 
   return (
     <>
+      <ScrollDial />
       {/* Hero — the name is the instrument; the poster wall floats behind it in 3D. */}
       <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <HeroWall
@@ -62,6 +73,7 @@ export default function Home() {
             }))}
         />
 
+        <HeroPeel className="pointer-events-none relative z-10 flex flex-1 flex-col justify-between">
         <div className="wrap meta pointer-events-none relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
           <span className="flex items-center gap-2.5 text-foreground">
             <span className="relative flex size-2.5">
@@ -94,6 +106,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        </HeroPeel>
       </section>
 
       <Marquee words={["AI products", "Full-stack", "Machine learning", "Posters", "Photography", "Shipped"]} />
@@ -107,15 +120,9 @@ export default function Home() {
           text={STATEMENT}
           className="display mt-8 max-w-5xl text-[clamp(2.25rem,5.6vw,5.5rem)] leading-[1] normal-case tracking-[-0.025em]"
         />
-        <dl className="mt-20 grid gap-10 border-t border-border pt-10 sm:grid-cols-3">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dd className="display text-[clamp(4rem,9vw,8rem)] leading-[0.85] text-accent">{s.n}</dd>
-              <dt className="meta mt-3 text-muted">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
       </section>
+
+      <InvertReveal stats={stats} />
 
       {/* Process — the page pins while the four steps slide past. */}
       <ProcessRail />
@@ -124,7 +131,9 @@ export default function Home() {
       <section aria-labelledby="work-heading" className="wrap pb-28 sm:pb-40">
         <div className="mb-10 flex items-end justify-between gap-6">
           <h2 id="work-heading" className="display text-[clamp(3rem,9vw,8rem)] uppercase">
-            Selected <span className="aside normal-case">work</span>
+            <Rise>
+              Selected <span className="aside normal-case">work</span>
+            </Rise>
           </h2>
           <Link href="/work" className="meta inline-flex min-h-11 shrink-0 items-center hover:text-accent">
             All case studies →
@@ -140,12 +149,24 @@ export default function Home() {
         </p>
       </section>
 
+      {zoom ? (
+        <ZoomPoster
+          href={`/work/${zoom.slug}`}
+          image={zoom.image}
+          alt={zoom.alt}
+          title={zoom.title}
+          line={zoom.line}
+        />
+      ) : null}
+
       <TypeBands rows={["Design → Code", "Poster → Product"]} />
 
       {/* Posters drifting at different speeds. */}
       <section aria-labelledby="posters-heading" className="py-10">
         <h2 id="posters-heading" className="display wrap text-[clamp(3rem,9vw,8rem)] uppercase">
-          The <span className="aside normal-case">posters</span>
+          <Rise>
+            The <span className="aside normal-case">posters</span>
+          </Rise>
         </h2>
         <PosterDrift items={posters} />
       </section>
