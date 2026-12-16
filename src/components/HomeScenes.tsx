@@ -301,12 +301,12 @@ export function InvertReveal({ stats }: { stats: { n: number; label: string }[] 
         style={calm ? undefined : { y: rise, opacity: fade }}
         className="display text-[clamp(4.5rem,17vw,16rem)] uppercase leading-[0.85]"
       >
-        Ship <span className="aside normal-case text-[#004242]">it.</span>
+        Ship <span className="aside normal-case text-accent">it.</span>
       </motion.h2>
       <dl className="grid gap-8 border-t border-background/25 pt-8 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label}>
-            <dd className="display text-[clamp(4rem,9vw,8rem)] leading-[0.85] text-[#004242]">
+            <dd className="display text-[clamp(4rem,9vw,8rem)] leading-[0.85] text-accent">
               {calm ? s.n : <Count to={s.n} progress={scrollYProgress} />}
             </dd>
             <dt className="meta mt-3 opacity-70">{s.label}</dt>

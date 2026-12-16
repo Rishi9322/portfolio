@@ -19,27 +19,27 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         style={{
           width: "100%",
           height: "100%",
-          background: "#000000",
-          color: "#00dbdb",
+          background: "#0d0d0e",
+          color: "#efeae0",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, letterSpacing: 4, color: "#00a8a8" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, letterSpacing: 4, color: "#a8a397" }}>
           <span>MADE BY RISHI  /  CASE STUDY</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ marginBottom: 24, fontSize: 26, letterSpacing: 3, color: "#00dbdb", display: "flex" }}>{tags.toUpperCase()}</div>
+          <div style={{ marginBottom: 24, fontSize: 26, letterSpacing: 3, color: "#ff5a2c", display: "flex" }}>{tags.toUpperCase()}</div>
           <div style={{ fontSize: title.length > 18 ? 104 : 140, fontWeight: 800, lineHeight: 0.9, letterSpacing: -4, display: "flex" }}>
             {title.toUpperCase()}
           </div>
-          <div style={{ marginTop: 32, fontSize: 34, lineHeight: 1.25, color: "#00a8a8", maxWidth: 980, display: "flex" }}>
+          <div style={{ marginTop: 32, fontSize: 34, lineHeight: 1.25, color: "#a8a397", maxWidth: 980, display: "flex" }}>
             {outcome.length > 150 ? outcome.slice(0, 147) + "..." : outcome}
           </div>
         </div>
-        <div style={{ height: 12, width: 220, background: "#00dbdb", display: "flex" }} />
+        <div style={{ height: 12, width: 220, background: "#ff5a2c", display: "flex" }} />
       </div>
     ),
     size

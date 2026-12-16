@@ -50,7 +50,7 @@ export function SpotlightHero({ items }: { items: Item[] }) {
       <div aria-hidden="true" className="wrap absolute inset-x-0 top-[13svh]">
         <p className="display select-none text-[clamp(4.5rem,min(32vw,31svh),21rem)] uppercase leading-[0.82] tracking-[-0.02em]">
           <span className="block">{letters("Rishi", 0)}</span>
-          <span className="block pl-[6vw] text-muted">{letters("Poddar", 5)}</span>
+          <span className="block pl-[6vw] text-accent">{letters("Poddar", 5)}</span>
         </p>
       </div>
     </div>
