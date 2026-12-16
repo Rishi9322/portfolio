@@ -3,6 +3,7 @@ import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, StackCards, Toolbox, TypeBands, VelocitySkew, ZoomPoster } from "@/components/HomeScenes";
+import { HeroStickers } from "@/components/HeroStickers";
 import { SpotlightHero } from "@/components/SpotlightHero";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
@@ -70,18 +71,18 @@ export default function Home() {
       {/* Hero — the name is the instrument; the poster wall floats behind it in 3D. */}
       <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <SpotlightHero items={heroItems} />
+        <HeroStickers projects={allProjects.length} />
 
         <HeroPeel className="pointer-events-none relative z-10 flex flex-1 flex-col justify-between">
         <div className="wrap meta pointer-events-none relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
           <span className="flex items-center gap-2.5 text-foreground">
             <span className="relative flex size-2.5">
               <span className="ping absolute inset-0 rounded-full" aria-hidden="true" />
-              <span className="relative size-2.5 rounded-full bg-accent" />
+              <span className="relative size-2.5 rounded-full bg-teal" />
             </span>
             Open to work
           </span>
           <LocalClock />
-          <span className="hidden lg:inline">Move to expose · hold to flood</span>
           <span>Portfolio &rsquo;26</span>
         </div>
 

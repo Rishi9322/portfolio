@@ -3,7 +3,7 @@
 /*
   Design tokens v4 — "darkroom".
   Warm ink is the room, bone is the light, vermilion is the single safelight.
-  One accent only (PRD §6). Rhythm comes from scale, rules and the variable
+  Teal is the cool counterweight, used only for things that are live or available. Rhythm comes from scale, rules and the variable
   type axes, not from extra colours.
 */
 :root {
@@ -12,6 +12,7 @@
   --muted: #a8a397;
   --subtle: #19191b;
   --accent: #ff5a2c;
+  --teal: #35d0c0;
   --border: #2d2c2a;
 }
 
@@ -21,6 +22,7 @@
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
+  --color-teal: var(--teal);
   --color-border: var(--border);
   --font-sans: var(--font-display);
   --font-serif: var(--font-newsreader);

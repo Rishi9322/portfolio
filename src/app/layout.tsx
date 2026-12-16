@@ -121,7 +121,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${newsreader.variable} ${instrument.variable} ${mono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body id="top" className="flex min-h-full flex-col">
         <a href="#main" className="skip-link">
           Skip to content
         </a>

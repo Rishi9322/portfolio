@@ -123,7 +123,9 @@ function PosterTile({ p, ratio }: { p: Poster; ratio: string }) {
       aria-label={`${p.title} case study`}
       className={`card-lift zoom-frame relative block overflow-hidden rounded-md border border-border bg-subtle ${ratio}`}
     >
-      <Image src={p.image} alt={p.alt ?? ""} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover object-top" />
+      <Develop className="absolute inset-0">
+        <Image src={p.image} alt={p.alt ?? ""} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover object-top" />
+      </Develop>
     </Link>
   );
 }
@@ -174,7 +176,7 @@ function Tool({ word, i }: { word: string; i: number }) {
       <motion.span
         style={calm ? undefined : { x, opacity, rotate }}
         className={`display block text-[clamp(2.75rem,9vw,8rem)] uppercase leading-[0.95] ${
-          i % 2 ? "text-right text-foreground/45" : ""
+          i % 2 ? "text-right text-teal" : ""
         }`}
       >
         {word}
@@ -385,9 +387,9 @@ function StackCard({ b, i, n, progress, calm }: { b: Build; i: number; n: number
         style={calm ? undefined : ({ "--s": scale } as React.CSSProperties)}
         className="grid origin-top gap-6 lg:scale-(--s) rounded-md border border-border bg-subtle p-4 sm:p-6 lg:grid-cols-12 lg:gap-10"
       >
-        <div className="relative aspect-16/10 overflow-hidden rounded-md border border-border lg:col-span-7">
+        <Develop className="relative aspect-16/10 overflow-hidden rounded-md border border-border lg:col-span-7">
           <Image src={b.image} alt={b.imageAlt ?? ""} fill sizes="(min-width:1024px) 55vw, 92vw" className="object-cover object-top" />
-        </div>
+        </Develop>
         <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:py-2">
           <div>
             <p className="meta flex items-center justify-between text-muted">
@@ -446,5 +448,23 @@ export function VelocitySkew({ children }: { children: React.ReactNode }) {
     <div className="overflow-x-clip">
       <motion.div style={calm ? undefined : { skewX }}>{children}</motion.div>
     </div>
+  );
+}
+
+/* ─── 12. Develop: a picture comes up out of the tray as it scrolls in ───── */
+
+export function Develop({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 100%", "start 45%"] });
+  const filter = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["blur(14px) grayscale(1) brightness(0.35) contrast(1.4)", "blur(0px) grayscale(0) brightness(1) contrast(1)"],
+  );
+  return (
+    <motion.div ref={ref} style={calm ? undefined : { filter }} className={className}>
+      {children}
+    </motion.div>
   );
 }
