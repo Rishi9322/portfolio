@@ -2,7 +2,7 @@
 
 /*
   Design tokens v4 — "darkroom".
-  Warm ink is the room, bone is the light, vermilion is the single safelight.
+  Warm ink is the room, bone is the light, ochre is the single safelight.
   Teal is the cool counterweight, used only for things that are live or available. Rhythm comes from scale, rules and the variable
   type axes, not from extra colours.
 */
@@ -11,7 +11,7 @@
   --foreground: #efeae0;
   --muted: #a8a397;
   --subtle: #19191b;
-  --accent: #ff5a2c;
+  --accent: #e0b24a;
   --teal: #35d0c0;
   --border: #2d2c2a;
 }

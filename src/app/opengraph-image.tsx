@@ -26,11 +26,11 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 168, fontWeight: 800, lineHeight: 1, letterSpacing: -5, display: "flex", whiteSpace: "nowrap" }}>RISHI PODDAR</div>
-          <div style={{ marginTop: 36, fontSize: 44, color: "#ff5a2c", display: "flex" }}>
+          <div style={{ marginTop: 36, fontSize: 44, color: "#e0b24a", display: "flex" }}>
             Designs the poster, then ships the product.
           </div>
         </div>
-        <div style={{ height: 12, width: 220, background: "#ff5a2c", display: "flex" }} />
+        <div style={{ height: 12, width: 220, background: "#e0b24a", display: "flex" }} />
       </div>
     ),
     size

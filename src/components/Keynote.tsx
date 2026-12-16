@@ -160,7 +160,7 @@ function Chapters({ steps }: { steps: KeynoteData["steps"] }) {
           <div className="order-1 [perspective:1600px] lg:order-2 lg:col-span-7">
             <motion.div
               style={{ rotateY: tilt }}
-              className="relative aspect-16/10 overflow-hidden rounded-xl border border-border bg-subtle shadow-[0_40px_120px_-30px_rgba(255,90,44,0.25)]"
+              className="relative aspect-16/10 overflow-hidden rounded-xl border border-border bg-subtle shadow-[0_40px_120px_-30px_rgba(224,178,74,0.25)]"
             >
               <div className="absolute inset-x-0 top-0 z-10 flex h-7 items-center gap-1.5 border-b border-border bg-subtle px-3" aria-hidden="true">
                 <span className="size-2 rounded-full bg-accent" />
@@ -300,7 +300,7 @@ function Spin({ contact, count }: { contact: KeynoteData["contact"]; count: numb
             style={{ rotateY: rot, rotateX: -8 }}
             className="relative aspect-[3/4] w-[min(72vw,24rem)] [transform-style:preserve-3d]"
           >
-            <div className={`${face} on-accent flex flex-col justify-between bg-accent p-7 text-background shadow-[0_40px_120px_-20px_rgba(255,90,44,0.45)]`}>
+            <div className={`${face} on-accent flex flex-col justify-between bg-accent p-7 text-background shadow-[0_40px_120px_-20px_rgba(224,178,74,0.45)]`}>
               <p className="meta flex justify-between">
                 <span>RP / 26</span>
                 <span>Mumbai</span>
@@ -374,7 +374,7 @@ function SpecRow({ s, i, p }: { s: KeynoteData["specs"][number]; i: number; p: M
   return (
     <motion.div style={{ opacity: op }} className="relative flex items-end justify-between gap-6 pb-4 pt-6">
       <dt className="meta opacity-70">{s.label}</dt>
-      <dd className="display text-[clamp(3rem,8vw,7rem)] leading-[0.85] text-accent">
+      <dd className="display text-[clamp(3rem,8vw,7rem)] leading-[0.85] text-[#8a6512]">
         {typeof s.value === "number" ? <Count to={s.value} p={p} from={from} /> : s.value}
         <motion.span
           aria-hidden="true"
@@ -396,7 +396,7 @@ function Specs({ specs, stack, gauge }: { specs: KeynoteData["specs"]; stack: st
       <div className="sticky top-0 flex h-svh items-center bg-foreground text-background">
         <div className="wrap grid w-full gap-10 lg:grid-cols-12">
           <h2 id="specs-heading" className="display text-[clamp(4rem,12vw,11rem)] uppercase lg:col-span-5">
-            Specs<span className="aside normal-case text-accent">.</span>
+            Specs<span className="aside normal-case text-[#8a6512]">.</span>
             <span className="mt-8 block w-40 sm:w-52" aria-hidden="true">
               <svg viewBox="0 0 120 120" className="-rotate-90">
                 <circle cx="60" cy="60" r="54" fill="none" strokeWidth="6" className="stroke-background/15" />
@@ -409,7 +409,7 @@ function Specs({ specs, stack, gauge }: { specs: KeynoteData["specs"]; stack: st
                   strokeLinecap="round"
                   strokeDasharray={C}
                   style={{ strokeDashoffset: dash }}
-                  className="stroke-accent"
+                  className="stroke-[#8a6512]"
                 />
               </svg>
             </span>
@@ -492,7 +492,7 @@ function Static({ data }: { data: KeynoteData }) {
           {data.specs.map((s) => (
             <div key={s.label}>
               <dt className="meta opacity-70">{s.label}</dt>
-              <dd className="display text-6xl text-accent">{s.value}</dd>
+              <dd className="display text-6xl text-[#8a6512]">{s.value}</dd>
             </div>
           ))}
         </dl>
