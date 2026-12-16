@@ -2,18 +2,18 @@
 
 /*
   Design tokens v4 — "darkroom".
-  Warm ink is the room, bone is the light, vermilion is the single safelight.
-  Teal is the cool counterweight, used only for things that are live or available. Rhythm comes from scale, rules and the variable
-  type axes, not from extra colours.
+  Monochrome teal on black: #000000 room, #000F0F surfaces, #004242 rules,
+  #00A8A8 supporting text, #00DBDB light. Rhythm comes from scale, rules and the
+  variable type axes, not from extra colours.
 */
 :root {
-  --background: #0d0d0e;
-  --foreground: #efeae0;
-  --muted: #a8a397;
-  --subtle: #19191b;
-  --accent: #ff5a2c;
-  --teal: #35d0c0;
-  --border: #2d2c2a;
+  --background: #000000;
+  --foreground: #00dbdb;
+  --muted: #00a8a8;
+  --subtle: #000f0f;
+  --accent: #00dbdb;
+  --teal: #00a8a8;
+  --border: #004242;
 }
 
 @theme inline {
@@ -145,7 +145,7 @@ body::after {
   }
   .btn-solid {
     background: var(--accent);
-    color: #0d0d0e;
+    color: #000000;
   }
   .btn-solid:hover {
     background: var(--foreground);
