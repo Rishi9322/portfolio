@@ -362,3 +362,75 @@ export function ScrollDial() {
     </div>
   );
 }
+
+/* ─── 10. Stack: cards pile up and shrink back as the next one arrives ───── */
+
+type Build = {
+  name: string;
+  blurb: string;
+  image: string;
+  imageAlt?: string;
+  stack: string[];
+  year: string;
+  live?: string;
+  repo?: string;
+};
+
+function StackCard({ b, i, n, progress, calm }: { b: Build; i: number; n: number; progress: MotionValue<number>; calm: boolean | null }) {
+  const scale = useTransform(progress, [i / n, 1], [1, 1 - 0.05 * (n - 1 - i)]);
+  const num = String(i + 1).padStart(2, "0");
+  return (
+    <li className={calm ? "mb-6" : "mb-6 lg:sticky lg:mb-[7svh]"} style={calm ? undefined : { top: `${4.5 + i * 1.1}rem` }}>
+      <motion.article
+        style={calm ? undefined : ({ "--s": scale } as React.CSSProperties)}
+        className="grid origin-top gap-6 lg:scale-(--s) rounded-md border border-border bg-subtle p-4 sm:p-6 lg:grid-cols-12 lg:gap-10"
+      >
+        <div className="relative aspect-16/10 overflow-hidden rounded-md border border-border lg:col-span-7">
+          <Image src={b.image} alt={b.imageAlt ?? ""} fill sizes="(min-width:1024px) 55vw, 92vw" className="object-cover object-top" />
+        </div>
+        <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:py-2">
+          <div>
+            <p className="meta flex items-center justify-between text-muted">
+              <span className="text-accent">{num}</span>
+              <span>{b.year}</span>
+            </p>
+            <h3 className="display mt-4 text-[clamp(2.5rem,5vw,4.75rem)] uppercase leading-[0.92]">{b.name}</h3>
+            <p className="mt-4 font-serif text-lg text-muted">{b.blurb}</p>
+          </div>
+          <div>
+            <ul className="meta flex flex-wrap gap-x-4 gap-y-1 text-muted">
+              {b.stack.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {b.live ? (
+                <a href={b.live} target="_blank" rel="noreferrer" className="btn btn-solid">
+                  Live site ↗
+                </a>
+              ) : null}
+              {b.repo ? (
+                <a href={b.repo} target="_blank" rel="noreferrer" className="btn btn-line">
+                  Code ↗
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    </li>
+  );
+}
+
+export function StackCards({ items }: { items: Build[] }) {
+  const calm = useReducedMotion();
+  const ref = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  return (
+    <ul ref={ref} className="wrap">
+      {items.map((b, i) => (
+        <StackCard key={b.name} b={b} i={i} n={items.length} progress={scrollYProgress} calm={calm} />
+      ))}
+    </ul>
+  );
+}

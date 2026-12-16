@@ -107,14 +107,24 @@ export function SpotlightHero({ items }: { items: Item[] }) {
         className="absolute inset-0 z-0"
         style={{ WebkitMaskImage: MASK, maskImage: MASK }}
       >
-        <div className="absolute inset-0 grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {items.slice(0, 4).map((it, i) => (
-            <div key={it.slug} className="relative overflow-hidden">
-              <div className={`poster-drift absolute inset-0 ${i % 2 ? "[animation-direction:alternate-reverse]" : ""}`}>
-                <Image src={it.image} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" priority={i < 2} className="object-cover object-top" />
+        <div className="absolute -inset-[20%] flex -rotate-6 flex-col justify-center gap-4">
+          {[0, 1, 2].map((row) => {
+            const list = items.map((_, i) => items[(i + row) % items.length]);
+            return (
+              <div key={row} className="overflow-hidden">
+                <div
+                  className="row-track flex w-max gap-4"
+                  style={{ animationDuration: `${42 + row * 9}s`, animationDirection: row % 2 ? "reverse" : "normal" }}
+                >
+                  {[...list, ...list].map((it, i) => (
+                    <div key={i} className="relative aspect-16/10 w-[62vw] shrink-0 overflow-hidden rounded-md sm:w-[34vw] lg:w-[24vw]">
+                      <Image src={it.image} alt="" fill sizes="(min-width:1024px) 24vw, 62vw" priority={row === 1 && i < 2} className="object-cover object-top" />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div className="absolute inset-0 bg-background/68" />
         <div className="wrap absolute inset-x-0 top-[13svh]">

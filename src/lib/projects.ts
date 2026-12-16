@@ -28,6 +28,46 @@ export type ProjectGroup = {
 
 export const projectGroups: ProjectGroup[] = [
   {
+    id: "latest",
+    title: "Latest builds",
+    note: "The newest things I've shipped, straight from the live sites.",
+    projects: [
+      {
+        name: "Sentinel IFM Website",
+        image: "/projects/sentinel-ifm.webp",
+        imageAlt: "The Sentinel IFM homepage: 'We run the site. You run the business.' with a Request a quote button.",
+        repo: "https://github.com/Rishi9322/SNSS-NEW-WEBSITE",
+        live: "https://snss-new-website.vercel.app",
+        blurb:
+          "Marketing site for an integrated facilities-management company working across Mumbai, Pune, Ahmedabad and Bhopal. Vite and React, with a Labour Law Assist chat served from a Vercel function.",
+        stack: ["React", "Vite", "TypeScript", "Tailwind"],
+        year: "2026",
+      },
+      {
+        name: "Net Take-Home Calculator",
+        image: "/projects/net-take-home.webp",
+        imageAlt: "A daily-wage slip for Gujarat showing earnings, PF, ESIC and professional tax deductions and the net take-home figure.",
+        repo: "https://github.com/Rishi9322/net-take-home-calculator",
+        live: "https://net-take-home-calculator.vercel.app",
+        blurb:
+          "A daily-wage slip for Gujarat. Change any figure and the slip updates: PF, ESIC and professional tax with editable assumptions, plus the employer's cost to company.",
+        stack: ["HTML", "JavaScript"],
+        year: "2026",
+      },
+      {
+        name: "FinRatio CMA",
+        image: "/projects/finratio-cma.webp",
+        imageAlt: "The FinRatio landing page: lender-ready credit analysis in minutes, built on the RBI CMA ratio set.",
+        repo: "https://github.com/Rishi9322/FinrationFig",
+        live: "https://finration-fig.vercel.app",
+        blurb:
+          "Credit analysis for loan consultants, CAs and credit teams: upload statements and get an RBI CMA-format analysis with risk flags and a credit memo. Invite-only, role-based, with twelve ratio calculators.",
+        stack: ["React", "TypeScript", "Supabase"],
+        year: "2026",
+      },
+    ],
+  },
+  {
     id: "ai",
     title: "AI & machine learning",
     note: "Models trained, evaluated, and put behind a real interface.",

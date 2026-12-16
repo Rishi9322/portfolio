@@ -2,13 +2,13 @@ import Link from "next/link";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
-import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, Toolbox, TypeBands, ZoomPoster } from "@/components/HomeScenes";
+import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, StackCards, Toolbox, TypeBands, ZoomPoster } from "@/components/HomeScenes";
 import { SpotlightHero } from "@/components/SpotlightHero";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
 import { getWork, getFeedPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { allProjects } from "@/lib/projects";
+import { allProjects, projectGroups } from "@/lib/projects";
 
 const STATEMENT =
   "A project doesn’t get a line of code until it has a headline, a promise and a poster. If the poster doesn’t make sense, the product won’t either.";
@@ -49,6 +49,15 @@ export default function Home() {
     : null;
   const tools = [...new Set(work.flatMap((w) => w.frontmatter.tags ?? []))].slice(0, 8);
 
+  const latest = projectGroups[0].projects.filter((p) => p.image) as (typeof allProjects[number] & { image: string })[];
+  const heroItems = [
+    ...latest.map((p) => ({ slug: p.name, title: p.name, image: p.image })),
+    ...work
+      .filter((w) => w.frontmatter.hero)
+      .slice(0, 2)
+      .map((w) => ({ slug: w.slug, title: w.frontmatter.title, image: w.frontmatter.hero as string })),
+  ];
+
   const stats = [
     { n: allProjects.length, label: "public projects" },
     { n: liveProjects, label: "live on the web" },
@@ -60,16 +69,7 @@ export default function Home() {
       <ScrollDial />
       {/* Hero — the name is the instrument; the poster wall floats behind it in 3D. */}
       <section className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
-        <SpotlightHero
-          items={work
-            .filter((w) => w.frontmatter.hero)
-            .slice(0, 4)
-            .map((w) => ({
-              slug: w.slug,
-              title: w.frontmatter.title,
-              image: w.frontmatter.hero as string,
-            }))}
-        />
+        <SpotlightHero items={heroItems} />
 
         <HeroPeel className="pointer-events-none relative z-10 flex flex-1 flex-col justify-between">
         <div className="wrap meta pointer-events-none relative z-10 flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 text-muted">
@@ -115,6 +115,16 @@ export default function Home() {
           text={STATEMENT}
           className="display mt-8 max-w-5xl text-[clamp(2.25rem,5.6vw,5.5rem)] leading-[1] normal-case tracking-[-0.025em]"
         />
+      </section>
+
+      {/* Latest builds — cards pile up as you scroll. */}
+      <section aria-labelledby="latest-heading" className="pb-10">
+        <h2 id="latest-heading" className="display wrap mb-10 text-[clamp(3rem,9vw,8rem)] uppercase">
+          <Rise>
+            Fresh <span className="aside normal-case">off the press</span>
+          </Rise>
+        </h2>
+        <StackCards items={latest} />
       </section>
 
       <InvertReveal stats={stats} />
