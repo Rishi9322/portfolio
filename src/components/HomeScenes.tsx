@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, useVelocity, type MotionValue } from "motion/react";
 
 /*
   Scroll scenes for the landing page. Each one is driven by scroll position
@@ -432,5 +432,19 @@ export function StackCards({ items }: { items: Build[] }) {
         <StackCard key={b.name} b={b} i={i} n={items.length} progress={scrollYProgress} calm={calm} />
       ))}
     </ul>
+  );
+}
+
+/* ─── 11. Skew: a block leans with the speed and direction of the scroll ─── */
+
+export function VelocitySkew({ children }: { children: React.ReactNode }) {
+  const calm = useReducedMotion();
+  const { scrollY } = useScroll();
+  const v = useVelocity(scrollY);
+  const skewX = useSpring(useTransform(v, [-3000, 0, 3000], [9, 0, -9], { clamp: true }), { stiffness: 140, damping: 24 });
+  return (
+    <div className="overflow-x-clip">
+      <motion.div style={calm ? undefined : { skewX }}>{children}</motion.div>
+    </div>
   );
 }

@@ -425,3 +425,19 @@ body::after {
     animation: none;
   }
 }
+
+/* Hero letters rise in once on load. */
+@keyframes letter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(45%) rotate(4deg);
+  }
+}
+.letter {
+  animation: letter-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    animation: none;
+  }
+}

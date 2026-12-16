@@ -14,13 +14,21 @@ type Item = { slug: string; title: string; image: string };
 const MASK =
   "radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, #000 55%, transparent 100%)";
 
+function letters(word: string, offset: number) {
+  return [...word].map((c, i) => (
+    <span key={i} className="letter inline-block" style={{ animationDelay: `${(offset + i) * 70}ms` }}>
+      {c}
+    </span>
+  ));
+}
+
 function Name({ className }: { className: string }) {
   return (
     <p
       className={`display select-none text-[clamp(4.5rem,min(32vw,31svh),21rem)] uppercase leading-[0.82] tracking-[-0.02em] ${className}`}
     >
-      <span className="block">Rishi</span>
-      <span className="block pl-[6vw]">Poddar</span>
+      <span className="block">{letters("Rishi", 0)}</span>
+      <span className="block pl-[6vw]">{letters("Poddar", 5)}</span>
     </p>
   );
 }

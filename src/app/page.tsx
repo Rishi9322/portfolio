@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LocalClock } from "@/components/LocalClock";
 import { Marquee } from "@/components/Marquee";
 import { ProjectIndex } from "@/components/ProjectIndex";
-import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, StackCards, Toolbox, TypeBands, ZoomPoster } from "@/components/HomeScenes";
+import { HeroPeel, InvertReveal, PosterDrift, ProcessRail, Rise, ScrollDial, StackCards, Toolbox, TypeBands, VelocitySkew, ZoomPoster } from "@/components/HomeScenes";
 import { SpotlightHero } from "@/components/SpotlightHero";
 import { ResumeLink } from "@/components/ResumeLink";
 import { ScrollWords } from "@/components/ScrollWords";
@@ -104,7 +104,9 @@ export default function Home() {
         </HeroPeel>
       </section>
 
-      <Marquee words={["AI products", "Full-stack", "Machine learning", "Posters", "Photography", "Shipped"]} />
+      <VelocitySkew>
+        <Marquee words={["AI products", "Full-stack", "Machine learning", "Posters", "Photography", "Shipped"]} />
+      </VelocitySkew>
 
       {/* Statement — the one scroll-linked moment. */}
       <section aria-labelledby="idea-heading" className="wrap py-28 sm:py-40">
