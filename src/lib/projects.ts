@@ -54,17 +54,6 @@ export const projectGroups: ProjectGroup[] = [
         year: "2026",
       },
       {
-        name: "Sentinel IFM Website",
-        image: "/projects/sentinel-ifm.webp",
-        imageAlt: "The Sentinel IFM homepage: 'We run the site. You run the business.' with a Request a quote button.",
-        repo: "https://github.com/Rishi9322/SNSS-NEW-WEBSITE",
-        live: "https://snss-new-website.vercel.app",
-        blurb:
-          "Marketing site for an integrated facilities-management company working across Mumbai, Pune, Ahmedabad and Bhopal. Vite and React, with a Labour Law Assist chat served from a Vercel function.",
-        stack: ["React", "Vite", "TypeScript", "Tailwind"],
-        year: "2026",
-      },
-      {
         name: "Net Take-Home Calculator",
         image: "/projects/net-take-home.webp",
         imageAlt: "A daily-wage slip for Gujarat showing earnings, PF, ESIC and professional tax deductions and the net take-home figure.",

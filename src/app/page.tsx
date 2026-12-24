@@ -16,8 +16,8 @@ export default function Home() {
         n: "01",
         title: "Design",
         body: "Every project starts as a poster. If the idea won’t fit on one, it isn’t ready for code.",
-        image: "/projects/sentinel-ifm.webp",
-        alt: "The Sentinel IFM homepage: We run the site. You run the business.",
+        image: "/projects/millet-mama.webp",
+        alt: "The Millet Mama brand site: Crunchy millet snacks, tiffin-ready.",
       },
       {
         n: "02",
@@ -49,9 +49,9 @@ export default function Home() {
     ],
     fold: {
       href: "/projects",
-      title: "Sentinel IFM Website",
-      image: "/projects/sentinel-ifm.webp",
-      alt: "The Sentinel IFM homepage, unfolded flat.",
+      title: "Millet Mama Autopilot",
+      image: "/projects/millet-mama.webp",
+      alt: "The Millet Mama brand site, unfolded flat.",
     },
     specs: [
       { label: "Public projects", value: allProjects.length },
