@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /*
   Analytics consent gate.
@@ -22,18 +22,30 @@ export const CONSENT_CHANGED_EVENT = "analytics-consent-change";
 
 type Consent = "granted" | "denied" | null;
 
+// Fallback when localStorage is blocked, so a choice still sticks for the visit.
+let memoryConsent: Consent = null;
+
 function readConsent(): Consent {
-  if (typeof window === "undefined") return null;
   try {
     const v = window.localStorage.getItem(STORAGE_KEY);
     return v === "granted" || v === "denied" ? v : null;
   } catch {
-    return null; // private mode / storage blocked
+    return memoryConsent; // private mode / storage blocked
   }
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
+  window.addEventListener("storage", onChange); // other tabs
+  return () => {
+    window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
 }
 
 /** Lets the footer re-open the banner. */
 export function openCookieSettings() {
+  memoryConsent = null;
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
@@ -43,16 +55,12 @@ export function openCookieSettings() {
 }
 
 export function CookieConsent() {
-  // `undefined` = not yet read on the client; avoids a flash of the banner.
-  const [consent, setConsent] = useState<Consent | undefined>(undefined);
-
-  const sync = useCallback(() => setConsent(readConsent()), []);
-
-  useEffect(() => {
-    sync();
-    window.addEventListener(CONSENT_CHANGED_EVENT, sync);
-    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, sync);
-  }, [sync]);
+  // `undefined` on the server and during hydration; avoids a flash of the banner.
+  const consent = useSyncExternalStore<Consent | undefined>(
+    subscribe,
+    readConsent,
+    () => undefined,
+  );
 
   // Tell gtag the moment consent changes, both ways.
   useEffect(() => {
@@ -86,12 +94,13 @@ export function CookieConsent() {
   }, [consent]);
 
   const choose = (value: Exclude<Consent, null>) => {
+    memoryConsent = value;
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
     } catch {
       /* ignore */
     }
-    setConsent(value);
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
   };
 
   return (

@@ -33,6 +33,17 @@ export const projectGroups: ProjectGroup[] = [
     note: "The newest things I've shipped, straight from the live sites.",
     projects: [
       {
+        name: "Millet Mama Autopilot",
+        image: "/projects/millet-mama.webp",
+        imageAlt: "The Millet Mama brand site: 'Crunchy millet snacks, tiffin-ready.' beside an illustrated grandmother holding Ragi Chips, Jowar Puffs and Bajra Cookies.",
+        repo: "https://github.com/Rishi9322/millet-mama-autopilot",
+        live: "https://millet-mama-autopilot.vercel.app/site",
+        blurb:
+          "Marketing autopilot for a Pune snack brand. Gemini drafts a post per channel, a deterministic checker enforces the brand rules, and a cron worker publishes to Telegram, Discord and a Resend newsletter on schedule. Ships with a brand site, cookieless funnel analytics and per-post attribution.",
+        stack: ["Next.js", "Gemini", "Postgres", "Resend"],
+        year: "2026",
+      },
+      {
         name: "Sentinel IFM Website",
         image: "/projects/sentinel-ifm.webp",
         imageAlt: "The Sentinel IFM homepage: 'We run the site. You run the business.' with a Request a quote button.",
