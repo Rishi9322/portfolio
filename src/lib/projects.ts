@@ -44,6 +44,16 @@ export const projectGroups: ProjectGroup[] = [
         year: "2026",
       },
       {
+        name: "SafeRoute",
+        image: "/projects/saferoute.webp",
+        imageAlt: "The SafeRoute homepage: 'Smarter paths. Brighter nights.' with Find help near me and Plan a route buttons beside an example route card showing nearby hospital, police station and pharmacy.",
+        live: "https://saferoute-blue-pi.vercel.app/web/",
+        blurb:
+          "Built for CityPulse at HackAMatch 1.0: how long it takes to reach a police station or hospital on foot, by bike or by car in Mumbai, Delhi and Bengaluru, and how far that answer can be trusted given gaps in OpenStreetMap. Route alternatives get a support score, and a planner grid flags areas to verify first. Location never leaves the browser.",
+        stack: ["Python", "OSMnx", "MapLibre", "JavaScript"],
+        year: "2026",
+      },
+      {
         name: "Sentinel IFM Website",
         image: "/projects/sentinel-ifm.webp",
         imageAlt: "The Sentinel IFM homepage: 'We run the site. You run the business.' with a Request a quote button.",
